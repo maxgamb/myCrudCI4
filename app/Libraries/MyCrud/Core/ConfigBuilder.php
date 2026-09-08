@@ -217,6 +217,7 @@ class ConfigBuilder
 
     public function buildFromRequest(array $post): array
     {
+        $post = BuilderRequestPayload::decode($post);
         /*
          * Large Builder forms can exceed PHP max_input_vars.
          *

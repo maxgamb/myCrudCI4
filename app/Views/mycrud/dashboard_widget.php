@@ -235,6 +235,8 @@ $filterActive = $filterField !== '' && $filterValue !== '';
                 </select>
             </div>
 
+            <div class="col-12 d-none small text-warning-emphasis" data-chart-guidance role="status" aria-live="polite"></div>
+
             <div
                 class="col-12 col-sm-6 <?= $type === 'grouped_chart' && in_array($groupField, $dateFields, true) ? '' : 'd-none' ?>"
                 data-date-group-wrap

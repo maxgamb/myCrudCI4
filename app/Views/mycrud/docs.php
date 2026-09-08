@@ -199,6 +199,7 @@ $releaseBadge = $releaseStatus === 'STABLE'
                         <div class="docs-nav-title">Builder</div>
                         <a class="nav-link" href="#builder">Configuration</a>
                         <a class="nav-link" href="#dashboard-builder">Dashboard Builder</a>
+                        <a class="nav-link" href="#domain-graph">Domain Graph and updates</a>
                         <a class="nav-link" href="#builder-fields-reference">Fields reference</a>
                         <a class="nav-link" href="#form-sections">Form Sections</a>
                         <a class="nav-link" href="#relations">Relations</a>
@@ -209,6 +210,7 @@ $releaseBadge = $releaseStatus === 'STABLE'
 
                         <div class="docs-nav-title">CLI and tests</div>
                         <a class="nav-link" href="#cli">Spark commands</a>
+                        <a class="nav-link" href="#release-downloads">Release downloads</a>
                         <a class="nav-link" href="#tests">Test</a>
                         <a class="nav-link" href="#diagnostics">Diagnostics</a>
 
@@ -1197,6 +1199,27 @@ afterDelete()</code></pre>
                 </div>
             </section>
 
+            <section id="domain-graph" class="card shadow-sm mb-4 docs-section">
+                <div class="card-header"><h2 class="h5 mb-0">Domain Graph and Builder updates</h2></div>
+                <div class="card-body">
+                    <p>Tools → Domain Analyzer → Domain Graph visualizes the existing analysis: roles, Potential Structural Roots and declared FK column pairs. Arrows point from child to referenced parent; no business relations or additional classifications are inferred.</p>
+                    <p>Filter by role, search a table, or focus a table/root and its direct FK neighbours. Click or use Enter/Space for evidence and existing guidance. Selected tables and their FK edges are highlighted.</p>
+                    <p>Use +/− and the zoom percentage to inspect the graph; Fit to window shows the entire graph. Close Table details to enlarge the graph, and use Show details or select a table to reopen it. The initial grid may have crossing edges on dense schemas.</p>
+                    <p>Large Builder forms now submit configuration as one JSON value, preserving the final fields beyond PHP's input-variable limit. JavaScript is required; incomplete submissions are rejected instead of saving partial settings. Save and Generate use the same decoder.</p>
+                    <p class="mb-0">Dashboard chart guidance is visible again. Parent table lists scroll internally. Regression tests cover both generic geometry and point placeholders.</p>
+                </div>
+            </section>
+            <section id="release-downloads" class="card shadow-sm mb-4 docs-section">
+                <div class="card-header"><h2 class="h5 mb-0">Check and download releases</h2></div>
+                <div class="card-body">
+                    <pre class="docs-code"><code>php spark mycrud:update --check
+php spark mycrud:update --download</code></pre>
+                    <p>The default action checks the latest published stable release from maxgamb/myCrudCI4 and prints the installed version and release notes URL. Development versions ahead of stable are identified.</p>
+                    <p>Download writes the validated source ZIP to <code>writable/updates/</code>. Dependencies are not bundled. Existing archives are not overwritten, and no application files are extracted, installed or changed.</p>
+                    <p class="mb-0">Requires PHP cURL and ZIP for download validation. Network, GitHub rate-limit, missing release and write errors are reported. Handled download failures remove temporary files. The displayed SHA-256 is a local checksum, not a release signature.</p>
+                </div>
+            </section>
+
             <section id="cli" class="card shadow-sm mb-4 docs-section">
                 <div class="card-header">
                     <h2 class="h5 mb-0"><i class="bi bi-terminal me-2"></i>Spark commands</h2>
@@ -1228,6 +1251,10 @@ afterDelete()</code></pre>
                                 ['mycrud:check-api <table>', 'Checks API/OpenAPI'],
                                 ['mycrud:check-query-layer <table>', 'Checks Query Layer'],
                                 ['mycrud:ai-context [table]', 'Generates AI context + customization/architecture guidance'],
+                            ],
+                            'Release downloads' => [
+                                ['mycrud:update --check', 'Compare installed version with the latest stable GitHub release'],
+                                ['mycrud:update --download', 'Download the release source ZIP to writable/updates; no installation'],
                             ],
                             'MCP' => [
                                 ['mycrud:mcp-doctor [table]', 'Checks manifest, SDK, and tools'],
@@ -1378,7 +1405,7 @@ uploadFilm</code></pre>
             <section class="card shadow-sm mb-4 docs-section">
                 <div class="card-header"><h2 class="h5 mb-0"><i class="bi bi-layout-sidebar me-2"></i>Builder navigation</h2></div>
                 <div class="card-body">
-                    <p class="mb-0">The <strong>Parent database tables</strong> card is sticky on desktop and follows the page scroll. The table list intentionally has no internal vertical scrollbar, so the Builder keeps one predictable scroll container.</p>
+                    <p class="mb-0">The <strong>Parent database tables</strong> card is sticky on desktop and follows the page scroll. The table list has its own bounded vertical scrollbar; the sidebar remains sticky while its header stays visible.</p>
                 </div>
             </section>
 

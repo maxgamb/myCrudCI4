@@ -17,11 +17,13 @@ final class BuilderParentTablesStickyUxTest extends TestCase
         self::assertStringContainsString('top: 1rem;', $view);
         self::assertStringContainsString('align-self: start;', $view);
         self::assertStringContainsString('<aside class="col-12 col-lg-2 col-xxl-2 mycrud-parent-tables-aside">', $view);
-        self::assertStringContainsString('<div class="card shadow-sm">', $view);
+        self::assertStringContainsString('<div class="card shadow-sm mycrud-parent-tables-card">', $view);
 
         // Sticky must not be constrained by a same-height child container.
         self::assertStringNotContainsString('position-sticky mycrud-parent-tables-card', $view);
-        self::assertStringNotContainsString('mycrud-parent-tables-scroll', $view);
-        self::assertStringNotContainsString('overflow-y: auto', substr($view, 0, 4000));
+        preg_match('/\.mycrud-parent-tables-aside\s*\{([^}]+)\}/', $view, $asideRules);
+        self::assertArrayHasKey(1, $asideRules);
+        self::assertStringNotContainsString('overflow', $asideRules[1]);
+        self::assertStringNotContainsString('max-height', $asideRules[1]);
     }
 }

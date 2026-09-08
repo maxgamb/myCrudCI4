@@ -811,3 +811,13 @@ git clone --branch v2.9.3 --depth 1 https://github.com/maxgamb/myCrudCI4.git myC
 ```
 
 Stable releases are intended to remain frozen. New development should start from a new development version rather than rewriting an already published release tag.
+
+## Check or download the latest stable release
+
+```bash
+php spark mycrud:update --check
+php spark mycrud:update --download
+```
+
+Downloads source only to `writable/updates/`; does not install or overwrite the
+application. See [CLI reference](docs/CLI.md#release-downloads) for requirements and limits.

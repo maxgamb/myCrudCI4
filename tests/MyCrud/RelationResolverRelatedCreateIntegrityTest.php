@@ -11,9 +11,15 @@ use PHPUnit\Framework\TestCase;
 
 final class RelationResolverRelatedCreateIntegrityTest extends TestCase
 {
-    public function testSpatialRequiredFieldDoesNotDisableRelatedCreate(): void
+    public static function spatialTypes(): array
     {
-        $resolver = new RelationResolver($this->customerAddressSchema(), new MyCrud());
+        return [['geometry', 'WKT geometry'], ['point', 'POINT(0 0)']];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('spatialTypes')]
+    public function testSpatialRequiredFieldDoesNotDisableRelatedCreate(string $spatialType, string $placeholder): void
+    {
+        $resolver = new RelationResolver($this->customerAddressSchema($spatialType), new MyCrud());
         $relations = $resolver->resolve('customer');
         $address = (array) (($relations['belongsTo']['address_id'] ?? []));
         $definition = (array) ($address['relatedCreate'] ?? []);
@@ -21,7 +27,7 @@ final class RelationResolverRelatedCreateIntegrityTest extends TestCase
         self::assertTrue((bool) ($definition['available'] ?? false));
         self::assertSame('', (string) ($definition['unavailableReason'] ?? ''));
         self::assertTrue((bool) ($definition['fields']['location']['spatial'] ?? false));
-        self::assertSame('POINT(0 0)', $definition['fields']['location']['attributes']['values']['placeholder'] ?? null);
+        self::assertSame($placeholder, $definition['fields']['location']['attributes']['values']['placeholder'] ?? null);
 
         $city = (array) ($definition['fields']['city_id']['foreignKey'] ?? []);
         self::assertSame('city', $city['parentTable'] ?? null);
@@ -43,7 +49,7 @@ final class RelationResolverRelatedCreateIntegrityTest extends TestCase
         self::assertSame('select', $manager['foreignKey']['optionMode'] ?? null);
     }
 
-    private function customerAddressSchema(): DbSchema
+    private function customerAddressSchema(string $spatialType): DbSchema
     {
         $customer = [
             'primaryKey' => 'customer_id', 'primaryKeys' => ['customer_id'], 'isView' => false,
@@ -62,7 +68,7 @@ final class RelationResolverRelatedCreateIntegrityTest extends TestCase
                 $this->column('address', 'varchar', false),
                 $this->column('district', 'varchar', false),
                 $this->column('city_id', 'smallint', false),
-                $this->column('location', 'geometry', false),
+                $this->column('location', $spatialType, false),
             ],
             'foreignKeys' => [[
                 'childColumn' => 'city_id', 'parentTable' => 'city', 'parentColumn' => 'city_id',

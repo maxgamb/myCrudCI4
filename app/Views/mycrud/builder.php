@@ -51,6 +51,13 @@ ksort($childTables);
         z-index: 5;
     }
 
+    .mycrud-parent-tables-card { overflow: hidden; }
+    .mycrud-parent-tables-scroll {
+        max-height: min(360px, calc(100vh - 10rem));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
     @media (max-width: 991.98px) {
         .mycrud-parent-tables-aside {
             position: static;
@@ -63,13 +70,13 @@ ksort($childTables);
 <div class="container-fluid px-3 px-lg-4">
     <div class="row g-4 align-items-start">
         <aside class="col-12 col-lg-2 col-xxl-2 mycrud-parent-tables-aside">
-            <div class="card shadow-sm">
+            <div class="card shadow-sm mycrud-parent-tables-card">
                 <div class="card-header fw-semibold">
                     <i class="bi bi-diagram-2"></i>
                     Parent database tables
                 </div>
 
-                <div class="list-group list-group-flush">
+                <div class="list-group list-group-flush mycrud-parent-tables-scroll" tabindex="0" role="region" aria-label="Parent database tables">
                     <?php if (($databaseParentTables ?? []) === []): ?>
                         <div class="list-group-item small text-muted">
                             No parent table
@@ -444,7 +451,8 @@ ksort($childTables);
     $builderStatusMcp = !empty($config['mcp']['enabled']) ? 'On' : 'Off';
     ?>
 
-    <form method="post" id="builderForm">
+    <form method="post" id="builderForm" data-csrf-name="<?= esc(csrf_token()) ?>">
+        <input type="hidden" name="builderPayloadVersion" value="1">
         <input
             type="hidden"
             name="fieldsConfigJson"
@@ -2286,6 +2294,7 @@ ksort($childTables);
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
+<?= view('mycrud/builder_payload') ?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -2406,7 +2415,7 @@ ksort($childTables);
             fieldOrderInput.value = JSON.stringify(order);
         }
 
-        if (sortableElement && fieldOrderInput) {
+        if (sortableElement && fieldOrderInput && typeof Sortable !== 'undefined') {
             new Sortable(sortableElement, {
                 animation: 150,
                 handle: '.drag-handle',
@@ -2417,124 +2426,7 @@ ksort($childTables);
             updateOrder();
         }
 
-        const builderForm = document.getElementById('builderForm');
-        const fieldsConfigInput = document.getElementById('fieldsConfigJson');
-
-        /**
-         * Converts names such as:
-         *
-         * fields[title][inputType]
-         * fields[title][attributes][boolean][]
-         *
-         * into token lists compatible with the existing PHP POST structure.
-         */
-        function fieldInputTokens(name) {
-            const tokens = [];
-
-            name.replace(/([^[\]]+)|\[([^\]]*)\]/g, function (_, plain, bracket) {
-                tokens.push(plain !== undefined ? plain : bracket);
-                return '';
-            });
-
-            return tokens;
-        }
-
-        function setNestedFieldValue(root, tokens, value) {
-            let current = root;
-
-            tokens.forEach(function (token, index) {
-                const last = index === tokens.length - 1;
-                const next = tokens[index + 1];
-
-                if (token === '') {
-                    if (!Array.isArray(current)) {
-                        return;
-                    }
-
-                    if (last) {
-                        current.push(value);
-                        return;
-                    }
-
-                    const child = next === '' ? [] : {};
-                    current.push(child);
-                    current = child;
-                    return;
-                }
-
-                if (last) {
-                    if (Object.prototype.hasOwnProperty.call(current, token)) {
-                        if (!Array.isArray(current[token])) {
-                            current[token] = [current[token]];
-                        }
-
-                        current[token].push(value);
-                    } else {
-                        current[token] = value;
-                    }
-
-                    return;
-                }
-
-                if (
-                    !Object.prototype.hasOwnProperty.call(current, token)
-                    || current[token] === null
-                    || typeof current[token] !== 'object'
-                ) {
-                    current[token] = next === '' ? [] : {};
-                }
-
-                current = current[token];
-            });
-        }
-
-        function updateFieldsConfigJson() {
-            if (!builderForm || !fieldsConfigInput) {
-                return;
-            }
-
-            const fields = {};
-            const formData = new FormData(builderForm);
-
-            for (const [name, rawValue] of formData.entries()) {
-                if (typeof name !== 'string' || !name.startsWith('fields[')) {
-                    continue;
-                }
-
-                const tokens = fieldInputTokens(name);
-
-                if (tokens.shift() !== 'fields' || tokens.length === 0) {
-                    continue;
-                }
-
-                const value = typeof rawValue === 'string'
-                    ? rawValue
-                    : rawValue.name;
-
-                setNestedFieldValue(fields, tokens, value);
-            }
-
-            fieldsConfigInput.value = JSON.stringify(fields);
-        }
-
-        if (builderForm) {
-            builderForm.addEventListener('submit', function () {
-                // Always synchronize the drag/drop order immediately before submit.
-                updateOrder();
-
-                // Collapse the potentially thousands of fields[...] variables
-                // into one JSON POST variable.
-                updateFieldsConfigJson();
-
-                // Prevent individual fields[...] controls from being submitted.
-                // They have already been serialized into fieldsConfigJson.
-                builderForm
-                    .querySelectorAll('[name^="fields["]')
-                    .forEach(function (control) {
-                        control.disabled = true;
-                    });
-            });
-        }
+        document.getElementById('builderForm')?.addEventListener('submit', updateOrder);
 
         document.querySelectorAll('.toggle-field').forEach(function (button) {
             button.addEventListener('click', function () {

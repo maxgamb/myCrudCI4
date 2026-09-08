@@ -1,3 +1,11 @@
+## Unreleased — 2.9.4 development
+
+- Adds `mycrud:update --check` / `--download` for stable release source archives without installation.
+- Adds the read-only Domain Graph with FK focus, filters, search, zoom, selection and collapsible details.
+- Fixes large Builder submissions losing final field settings through input-variable truncation.
+- Restores parent-list scrolling and Dashboard chart guidance; aligns architecture and spatial regression tests.
+- Updates the CLI reference and in-app documentation.
+
 ## 2.9.1-RC1 — Release Candidate 1
 
 - Freezes the 2.9.1 feature set after the full RC readiness matrix passed for `film`, `customer`, `staff`, `store`, and `rental`.

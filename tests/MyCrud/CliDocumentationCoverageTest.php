@@ -25,7 +25,7 @@ final class CliDocumentationCoverageTest extends TestCase
         }
 
         sort($registered);
-        $this->assertCount(19, $registered);
+        $this->assertCount(20, $registered);
 
         $documentation = (string) file_get_contents($root . '/docs/CLI.md');
         preg_match_all('/### `(?<name>mycrud:[a-z0-9-]+)`/', $documentation, $matches);

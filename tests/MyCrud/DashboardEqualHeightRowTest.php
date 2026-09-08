@@ -13,7 +13,7 @@ final class DashboardEqualHeightRowTest extends TestCase
     public function testGeneratedDashboardViewUsesEqualHeightRowContract(): void
     {
         $reflection = new ReflectionClass(DashboardGenerator::class);
-        $method = $reflection->getMethod('viewClass');
+        $method = $reflection->getMethod('viewFile');
         $method->setAccessible(true);
 
         /** @var string $view */

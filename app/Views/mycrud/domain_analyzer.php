@@ -155,6 +155,12 @@ $developmentGuidance = static function (array $resource) use ($isPotentialRoot):
     </div>
 </div>
 
+<ul class="nav nav-tabs mb-3" role="tablist" aria-label="Domain Analyzer views">
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="domain-analysis-tab" data-bs-toggle="tab" data-bs-target="#domain-analysis" type="button" role="tab" aria-controls="domain-analysis" aria-selected="true">Analysis</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="domain-graph-tab" data-bs-toggle="tab" data-bs-target="#domain-graph" type="button" role="tab" aria-controls="domain-graph" aria-selected="false">Domain Graph</button></li>
+</ul>
+<div class="tab-content">
+<div class="tab-pane show active" id="domain-analysis" role="tabpanel" aria-labelledby="domain-analysis-tab" tabindex="0">
 <div class="row g-3 mb-4">
     <?php foreach ([
         'master' => ['Master', 'bi-box'],
@@ -390,5 +396,10 @@ $developmentGuidance = static function (array $resource) use ($isPotentialRoot):
             </tbody>
         </table>
     </div>
+</div>
+</div>
+<div class="tab-pane" id="domain-graph" role="tabpanel" aria-labelledby="domain-graph-tab" tabindex="0">
+    <?= view('mycrud/domain_graph', ['analysis' => $analysis]) ?>
+</div>
 </div>
 <?= $this->endSection() ?>

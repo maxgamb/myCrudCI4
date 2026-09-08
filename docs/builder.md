@@ -56,3 +56,12 @@ The form preview reflects field widths and Form Sections before generation.
 ## Safe generation
 
 The Builder generates into `app/Generated/`. Publishing to operational application folders is a separate step.
+
+## Large forms and navigation
+
+Save and Generate submit the full configuration as one JSON value, avoiding PHP
+`max_input_vars` truncation of the final fields. JavaScript is required. Invalid or
+incomplete compact submissions are rejected before saving. Existing programmatic
+callers remain supported. PHP `post_max_size` still limits the total request size;
+the compact configuration is limited to 2 MB. The parent sidebar remains sticky
+on desktop and its table list scrolls internally.

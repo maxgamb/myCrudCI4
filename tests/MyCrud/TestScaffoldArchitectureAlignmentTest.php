@@ -19,8 +19,9 @@ final class TestScaffoldArchitectureAlignmentTest extends TestCase
         self::assertStringContainsString("assertStringContainsString('manyToManySelected'", $source);
         self::assertStringNotContainsString("assertStringContainsString('applyManyToMany'", $source);
         self::assertStringNotContainsString("assertStringContainsString('validManyToManyTargetIds'", $source);
-        self::assertStringNotContainsString("assertStringContainsString('relatedCreateRelationOptions', $model)", $source);
-        self::assertStringNotContainsString("assertStringContainsString('manyToManyRelatedCreateRelationOptions', $model)", $source);
-        self::assertStringContainsString("'Legacy generic M2M Related Create relation-options adapter found.'", $source);
+        self::assertStringNotContainsString("assertStringContainsString('relatedCreateRelationOptions', \$model)", $source);
+        self::assertStringNotContainsString("assertStringContainsString('manyToManyRelatedCreateRelationOptions', \$model)", $source);
+        self::assertStringContainsString("'Dynamic Model resolution found in M2M Related Create options.'", $source);
+        self::assertStringContainsString("'Direct database resolver found in M2M Related Create options.'", $source);
     }
 }

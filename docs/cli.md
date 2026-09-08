@@ -97,3 +97,32 @@ php spark mycrud:ai-context film
 ```
 
 Run `php spark list` in your CodeIgniter project to inspect all registered commands and their descriptions.
+
+
+## Release downloads
+
+### `mycrud:update`
+
+Check the latest published stable GitHub release (default), or download its source ZIP:
+
+```bash
+php spark mycrud:update --check
+php spark mycrud:update --download
+```
+
+Reads the installed version from `MyCrudVersion::VERSION`. Compares stable and
+development versions and prints the release notes URL. Git tags alone are not
+published releases; drafts and prereleases are excluded. An installed development
+version ahead of stable is reported as such, never automatically downgraded.
+
+Downloads the official tag source archive from `maxgamb/myCrudCI4` into
+`writable/updates/myCrudCI4-<tag>-source.zip`, even if that stable version is already
+installed. Dependencies are not bundled. Nothing is extracted, installed, merged,
+or overwritten; an existing download causes an error. Review and apply updates
+separately, preserving local configuration and custom code.
+
+Requires PHP cURL for HTTPS and ZIP for archive validation. Network/HTTP/rate-limit,
+missing-release and filesystem errors return a nonzero exit code. Requests time out
+after 180 seconds; source downloads are limited to 200 MB. Incomplete files are
+removed on handled failures and a validated archive is published only at completion.
+The printed SHA-256 is computed locally, not a publisher-provided signature.
