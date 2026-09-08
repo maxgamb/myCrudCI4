@@ -1,8 +1,8 @@
 # myCrudCI4
 
-> **Current published stable release:** `2.9.3`
-> **Prepared release:** `2.9.4` (not yet published)
-> **Stable tag:** `v2.9.3`
+> **Version:** `2.9.4`
+> **Stable tag:** `v2.9.4`
+> GitHub Releases publication is separate from the Git tag; `mycrud:update` reads published releases.
 
 myCrudCI4 is a **database-driven application scaffolding system for CodeIgniter 4**.
 
@@ -280,7 +280,7 @@ The release regression matrix protects this distinction.
 ## 1. Clone the stable release
 
 ```bash
-git clone --branch v2.9.3 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.4 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 cd myCrudCI4
 ```
 
@@ -809,14 +809,14 @@ Application-facing labels and validation messages remain localizable through Cod
 Stable release:
 
 ```text
-myCrudCI4 2.9.3
-tag: v2.9.3
+myCrudCI4 2.9.4
+tag: v2.9.4
 ```
 
 Clone the stable tag:
 
 ```bash
-git clone --branch v2.9.3 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.4 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 ```
 
 Stable releases are intended to remain frozen. New development should start from a new development version rather than rewriting an already published release tag.

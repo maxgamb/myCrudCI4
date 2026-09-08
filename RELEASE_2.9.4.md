@@ -1,7 +1,7 @@
-# myCrudCI4 2.9.4 — Release preparation
+# myCrudCI4 2.9.4
 
-Target tag: `v2.9.4`. This document does not mean the tag or GitHub release has
-been published. The currently published stable release remains v2.9.3.
+Stable source tag: `v2.9.4`. The GitHub Releases entry is published separately;
+`mycrud:update` detects the version once that entry exists.
 
 ## Changes
 
@@ -56,8 +56,6 @@ gates PASS**, with final output `READY FOR RC1`. See
 
 These results supersede the missing-scaffold/absent-Dashboard limitations of the
 original checkout. No database rows were changed; fixture publication was limited
-to the isolated application. Main merge, stable tag and GitHub release remain
-separate publication steps and have not been executed.
+to the isolated application. The Git tag and GitHub Releases entry are separate publication steps.
 
-Once approved and published, use the release notes above and tag the reviewed commit
-as v2.9.4. `mycrud:update --check` will see 2.9.4 only after the GitHub release is published.
+Use tag `v2.9.4` and these notes for the GitHub Releases entry.
