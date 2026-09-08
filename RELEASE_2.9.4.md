@@ -42,28 +42,22 @@ configuration, custom extensions and generated CRUDs are not bundled into a rele
 - `php spark mycrud:test-dashboard`: skipped because no persistent Dashboard
   configuration is available in this checkout. Not counted as a pass.
 
-## Outstanding publication gates
+## Isolated validation completed
 
-The complete `php spark mycrud:release-check film customer staff store rental`
-was executed on version 2.9.4 and returned exit code 1: five failed gates.
+The missing publication prerequisites were subsequently completed in a disposable
+application exported from commit `7b8dd15`. All five Full CRUDs were generated,
+reviewed and published there. Their contracts passed: **96 tests, 658 assertions**.
+A four-widget Dashboard was generated and published: **8 PASS, 0 WARN, 0 FAIL,
+0 SKIP**, including the real runtime service smoke test.
 
-| Scope | CRUD / relations | API / OpenAPI | Query layer | Published generated tests |
-|---|---|---|---|---|
-| film | PASS | PASS | PASS | Missing scaffold |
-| customer | PASS | PASS | PASS | Missing scaffold |
-| staff | PASS | PASS | PASS | Missing scaffold |
-| store | PASS | PASS | PASS | Missing scaffold |
-| rental | PASS | PASS | PASS | Missing scaffold |
+The complete release matrix was rerun there and returned **exit code 0, all 24
+gates PASS**, with final output `READY FOR RC1`. See
+[the detailed validation record](docs/development/RELEASE_2.9.4_VALIDATION.md).
 
-Shield contracts, CLI documentation and Architecture/Builder guards passed.
-The matrix reports Dashboard as PASS because its command returns zero on skip;
-the separate Dashboard run establishes that it was actually SKIPPED due to absent
-configuration. This is not runtime Dashboard certification.
-
-Before promotion, generate and review the representative CRUDs, publish them in
-an isolated validation application, then rerun generated contract tests and the
-Dashboard runtime checks with a configured Dashboard. Stable publication remains
-pending these gates. No tag, main merge or GitHub release was created.
+These results supersede the missing-scaffold/absent-Dashboard limitations of the
+original checkout. No database rows were changed; fixture publication was limited
+to the isolated application. Main merge, stable tag and GitHub release remain
+separate publication steps and have not been executed.
 
 Once approved and published, use the release notes above and tag the reviewed commit
 as v2.9.4. `mycrud:update --check` will see 2.9.4 only after the GitHub release is published.
