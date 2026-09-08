@@ -1,4 +1,4 @@
-# Domain Graph (2.9.4-dev)
+# Domain Graph (2.9.4)
 
 Tools > Domain Analyzer (`GET mycrud/tools/domain`, configured in
 `app/Config/MyCrudRoutes.php`) enters `ToolsController::domain()` and calls

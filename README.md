@@ -1,6 +1,7 @@
 # myCrudCI4
 
-> **Current stable release:** `2.9.3`
+> **Current published stable release:** `2.9.3`
+> **Prepared release:** `2.9.4` (not yet published)
 > **Stable tag:** `v2.9.3`
 
 myCrudCI4 is a **database-driven application scaffolding system for CodeIgniter 4**.
@@ -683,9 +684,17 @@ Resources should expose only operations supported by their actual schema and con
 
 ---
 
-# What is new in 2.9.3
+# What is new in 2.9.4
 
-Version 2.9.3 consolidates the 2.9.x architecture and includes:
+Version 2.9.4 adds the following features and fixes to the 2.9.x architecture:
+
+- interactive read-only Domain Graph with FK focus, filters, search, zoom and collapsible details;
+- reliable large Builder submissions that retain the final field settings;
+- stable release verification and source downloads through `mycrud:update`;
+- restored parent-table scrolling and Dashboard chart guidance;
+- aligned architecture/spatial regression tests and updated in-app documentation.
+
+The existing capabilities remain available:
 
 - Domain Analyzer;
 - Domain Analyzer available from the Tools navigation and public route;

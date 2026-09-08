@@ -36,7 +36,7 @@ Use `php spark mycrud:publish-all --force` only after reviewing generated output
 - [ ] Resources remain output-only.
 - [ ] Dashboard 2.0 object boundaries remain typed through Controller/View.
 - [ ] Shield Web CRUD (`crudSecurity`) and REST API (`apiSecurity`) remain independent.
-- [ ] Builder navigation avoids nested vertical scrolling; Parent database tables remains sticky-only.
+- [ ] Parent database tables remains sticky on desktop; only its bounded list scrolls internally.
 - [ ] `app/Generated/` remains replaceable.
 - [ ] Persistent extension files are never overwritten.
 - [ ] Feature-aware generation does not emit unused APIs/helpers.

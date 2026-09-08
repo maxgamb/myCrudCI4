@@ -1,4 +1,4 @@
-## Unreleased — 2.9.4 development
+## 2.9.4 — Release preparation
 
 - Adds `mycrud:update --check` / `--download` for stable release source archives without installation.
 - Adds the read-only Domain Graph with FK focus, filters, search, zoom, selection and collapsible details.
