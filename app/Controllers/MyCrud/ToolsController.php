@@ -120,6 +120,25 @@ class ToolsController extends BaseController
         ]);
     }
 
+    public function saveDomainRole()
+    {
+        $table = $this->request->getPost('table');
+        $role = $this->request->getPost('role');
+        $scope = $this->request->getPost('scope');
+        if (!is_string($table) || !is_string($role) || !is_string($scope)) {
+            return $this->response->setStatusCode(400)->setBody('Invalid domain confirmation.');
+        }
+        try {
+            (new DomainAnalyzer())->confirmRole($table, $role === 'automatic' ? null : $role, $scope);
+        } catch (\InvalidArgumentException $e) {
+            return redirect()->to(site_url('mycrud/tools/domain'))->with('error', $e->getMessage());
+        } catch (\RuntimeException $e) {
+            return redirect()->to(site_url('mycrud/tools/domain'))->with('error', 'Unable to save the classification. Check configuration directory permissions.');
+        }
+        return redirect()->to(site_url('mycrud/tools/domain') . '#resource-' . rawurlencode($table))
+            ->with('message', $role === 'automatic' ? 'Automatic classification restored.' : 'Resource classification confirmed.');
+    }
+
     public function schema(?string $table = null)
     {
         return view('mycrud/schema', [

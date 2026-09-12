@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Libraries\MyCrud\Analysis;
 
 use App\Libraries\MyCrud\Schema\DbSchema;
+use App\Libraries\MyCrud\Config\DomainRoleRepository;
 use App\Libraries\MyCrud\Schema\TableFilter;
 use CodeIgniter\Database\BaseConnection;
 use Config\Database;
@@ -30,12 +31,37 @@ final class DomainAnalyzer
     private BaseConnection $db;
     private MyCrud $config;
     private DbSchema $schema;
+    private DomainRoleRepository $roles;
 
-    public function __construct(?BaseConnection $db = null, ?MyCrud $config = null)
+    public function __construct(?BaseConnection $db = null, ?MyCrud $config = null, ?DomainRoleRepository $roles = null)
     {
         $this->db = $db ?? Database::connect();
         $this->config = $config ?? config('MyCrud');
         $this->schema = new DbSchema($this->db, $this->config);
+        $this->roles = $roles ?? new DomainRoleRepository();
+    }
+
+    public function configurationScope(): string
+    {
+        $this->db->initialize();
+        return hash('sha256', json_encode([
+            $this->db->DBDriver, $this->db->hostname, $this->db->port,
+            $this->db->database, $this->db->DBPrefix,
+        ], JSON_THROW_ON_ERROR));
+    }
+
+    public function confirmRole(string $table, ?string $role, string $scope): void
+    {
+        if (!hash_equals($this->configurationScope(), $scope)) {
+            throw new \InvalidArgumentException('The database changed. Reload the Domain Analyzer before saving.');
+        }
+        if (!in_array($table, TableFilter::validTables($this->db, $this->config), true)) {
+            throw new \InvalidArgumentException('Unknown resource.');
+        }
+        if ($this->schema->getTableInfo($table)['isView']) {
+            throw new \InvalidArgumentException('SQL views retain their read-only classification.');
+        }
+        $this->roles->save($scope, $table, $role);
     }
 
     /**
@@ -67,12 +93,16 @@ final class DomainAnalyzer
             $incoming[$parent][] = $relation;
         }
 
+        $components = $this->components($tables, $relations);
+        $scope = $this->configurationScope();
         $resources = [];
         foreach ($tables as $table) {
             $resources[$table] = $this->classify(
                 $tableInfo[$table],
                 $outgoing[$table],
-                $incoming[$table]
+                $incoming[$table],
+                $components[$table],
+                $this->roles->load($scope, $table)
             );
         }
 
@@ -117,6 +147,7 @@ final class DomainAnalyzer
         );
 
         return [
+            'configurationScope' => $scope,
             'summary' => $summary,
             'resources' => $resources,
             'relations' => $relations,
@@ -168,12 +199,65 @@ final class DomainAnalyzer
     }
 
     /**
+     * Find mutually reachable tables. Internal cycle references do not provide
+     * independent evidence that a resource is referenced elsewhere.
+     * @return array<string,list<string>>
+     */
+    private function components(array $tables, array $relations): array
+    {
+        $edges = array_fill_keys($tables, []);
+        foreach ($relations as $relation) {
+            $edges[$relation['childTable']][] = $relation['parentTable'];
+        }
+        $reachable = [];
+        foreach ($tables as $table) {
+            $seen = [];
+            $pending = [$table];
+            while ($pending !== []) {
+                $node = array_pop($pending);
+                if (isset($seen[$node])) {
+                    continue;
+                }
+                $seen[$node] = true;
+                foreach ($edges[$node] ?? [] as $parent) {
+                    $pending[] = $parent;
+                }
+            }
+            $reachable[$table] = $seen;
+        }
+        $components = [];
+        foreach ($tables as $table) {
+            $components[$table] = array_values(array_filter(
+                $tables,
+                static fn (string $other): bool => isset($reachable[$table][$other], $reachable[$other][$table])
+            ));
+            sort($components[$table]);
+        }
+        return $components;
+    }
+
+    /** Count constraints, preserving all column rows for payload/PK analysis. */
+    private function constraintCount(array $relations): int
+    {
+        $constraints = [];
+        foreach ($relations as $relation) {
+            $constraints[json_encode([
+                $relation['childTable'],
+                $relation['parentTable'],
+                $relation['constraintName'] ?? $relation['childColumn'],
+            ])] = true;
+        }
+        return count($constraints);
+    }
+
+    /**
      * @param array<string,mixed> $info
      * @param list<array<string,mixed>> $outgoing
      * @param list<array<string,mixed>> $incoming
+     * @param list<string> $component Tables in the same strongly connected component.
      * @return array<string,mixed>
      */
-    private function classify(array $info, array $outgoing, array $incoming): array
+    private function classify(array $info, array $outgoing, array $incoming, array $component = [], ?string $confirmedRole = null): array
     {
         $table = (string) $info['name'];
         $columns = (array) ($info['columns'] ?? []);
@@ -198,22 +282,27 @@ final class DomainAnalyzer
         sort($parentTables, SORT_NATURAL | SORT_FLAG_CASE);
         sort($childTables, SORT_NATURAL | SORT_FLAG_CASE);
 
-        $outCount = count($outgoing);
-        $inCount = count($incoming);
+        $outCount = $this->constraintCount($outgoing);
+        $inCount = $this->constraintCount($incoming);
         $distinctParents = count($parentTables);
 
-        $lifecycle = $this->lifecycleColumns($columnNames);
-        $stateFields = $this->stateColumns($columnNames);
-        $technical = array_values(array_intersect($columnNames, self::TECHNICAL_COLUMNS));
+        $originalNames = array_column($columns, 'name');
+        $lifecycle = $this->lifecycleColumns($originalNames);
+        $stateFields = $this->stateColumns($originalNames);
+        $temporalFields = array_values(array_diff($lifecycle, $stateFields));
+        $technical = array_map('strtolower', array_values(array_filter(
+            $originalNames,
+            fn (string $name): bool => in_array($this->normalizeColumn($name), self::TECHNICAL_COLUMNS, true)
+        )));
         $nonStructural = array_values(array_diff($columnNames, $pkColumns, $fkColumns, $technical));
         $meaningfulCount = count($nonStructural);
 
         $autoIncrementPk = $this->hasAutoIncrementPrimaryKey($columns, $pkColumns);
-        $cascadeIncoming = count(array_filter(
+        $cascadeIncoming = $this->constraintCount(array_filter(
             $incoming,
             static fn (array $r): bool => ($r['deleteRule'] ?? '') === 'CASCADE'
         ));
-        $cascadeOutgoing = count(array_filter(
+        $cascadeOutgoing = $this->constraintCount(array_filter(
             $outgoing,
             static fn (array $r): bool => ($r['deleteRule'] ?? '') === 'CASCADE'
         ));
@@ -227,6 +316,10 @@ final class DomainAnalyzer
             'view' => 0,
         ];
         $evidence = [];
+        if (in_array('state', $columnNames, true) && !in_array('state', array_map('strtolower', $stateFields), true)) {
+            $evidence[] = 'State beside multiple geographic fields is treated as geographic context, not lifecycle evidence.';
+        }
+
 
         if ((bool) ($info['isView'] ?? false)) {
             $scores['view'] = 100;
@@ -237,11 +330,10 @@ final class DomainAnalyzer
              *
              * Strong shapes are handled before softer business-role heuristics.
              */
-            $keyDominatedByForeignKeys = (bool) ($info['compositePrimaryKey'] ?? false)
-                || ($pkColumns !== [] && array_diff($pkColumns, $fkColumns) === []);
+            $keyDominatedByForeignKeys = $pkColumns !== [] && array_diff($pkColumns, $fkColumns) === [];
 
             if ($distinctParents >= 2 && $keyDominatedByForeignKeys) {
-                $scores['pivot'] += 10;
+                $scores['pivot'] += $meaningfulCount <= 1 ? 10 : 2;
                 $evidence[] = sprintf('References %d distinct parent resources and its key is dominated by foreign keys.', $distinctParents);
 
                 if ($meaningfulCount <= 1) {
@@ -251,8 +343,23 @@ final class DomainAnalyzer
 
                 if ((bool) ($info['compositePrimaryKey'] ?? false)) {
                     $scores['pivot'] += 2;
-                    $evidence[] = 'Uses a composite primary key, a strong relation-table signal.';
+                    $evidence[] = 'Uses a composite foreign-key identity; payload determines whether this is a simple pivot or an attributed relation.';
                 }
+            }
+
+            if ($distinctParents >= 2 && $keyDominatedByForeignKeys && $meaningfulCount > 1) {
+                $scores['dependent'] += 6;
+                $evidence[] = 'Foreign-key identity with multiple payload columns suggests an attributed detail rather than a simple pivot.';
+            }
+
+            $externalChildren = array_values(array_diff($childTables, $component ?: [$table]));
+            $independentReferenceEvidence = $autoIncrementPk
+                && array_intersect($pkColumns, $fkColumns) === []
+                && $scores['pivot'] < 10
+                && $cascadeOutgoing === 0
+                && count($externalChildren) >= 2;
+            if ($independentReferenceEvidence && $distinctParents >= 2 && $meaningfulCount <= 1) {
+                $evidence[] = 'Own generated identity and references from at least two distinct tables outside its cycle counter sparse-payload dependency evidence.';
             }
 
             /*
@@ -269,8 +376,8 @@ final class DomainAnalyzer
 
             /*
              * Transactional resource:
-             * - several parents;
-             * - true lifecycle/event columns;
+             * - parent relations (one may suffice with corroborating evidence);
+             * - temporal/state-shaped columns, interpreted as structural hints;
              * - often children of its own.
              *
              * V2 intentionally does NOT treat words such as "rental_rate" or
@@ -293,6 +400,20 @@ final class DomainAnalyzer
             if ($outCount >= 2 && count($lifecycle) >= 1 && $scores['pivot'] < 10) {
                 $scores['transactional'] += 4;
                 $evidence[] = 'Combines multiple parent relations with explicit lifecycle/event state.';
+            }
+
+            // A single parent can support an event; require temporal evidence
+            // and payload beyond the event/state columns, not a state name alone.
+            if ($outCount === 1 && $temporalFields !== []
+                && count(array_diff($nonStructural, array_map('strtolower', $lifecycle))) >= 1
+                && $scores['pivot'] < 10) {
+                $scores['transactional'] += 4;
+                $evidence[] = 'One parent, temporal evidence and additional payload support an event resource.';
+            }
+            if ($outCount >= 1 && $temporalFields !== []
+                && (count($temporalFields) >= 2 || $stateFields !== []) && $scores['pivot'] < 10) {
+                $scores['transactional'] += 3;
+                $evidence[] = 'Multiple temporal fields or temporal and state fields provide corroborating process evidence.';
             }
 
             /*
@@ -351,7 +472,7 @@ final class DomainAnalyzer
             if ($outCount >= 1) {
                 $scores['dependent'] += 3;
             }
-            if ($distinctParents >= 2 && $meaningfulCount <= 1 && $scores['pivot'] < 10) {
+            if ($distinctParents >= 2 && $meaningfulCount <= 1 && $scores['pivot'] < 10 && !$independentReferenceEvidence) {
                 $scores['dependent'] += 7;
                 $evidence[] = 'Depends on multiple parent resources while owning very little autonomous business state.';
             } elseif ($outCount >= $inCount && $outCount > 0) {
@@ -397,7 +518,7 @@ final class DomainAnalyzer
                 $scores['transactional'] = max(0, $scores['transactional'] - 3);
             }
 
-            if ($distinctParents >= 2 && $meaningfulCount <= 1 && count($lifecycle) === 0 && $scores['pivot'] < 10) {
+            if ($distinctParents >= 2 && $meaningfulCount <= 1 && count($lifecycle) === 0 && $scores['pivot'] < 10 && !$independentReferenceEvidence) {
                 $scores['master'] = max(0, $scores['master'] - 2);
             }
         }
@@ -415,16 +536,41 @@ final class DomainAnalyzer
             default => 'low',
         };
 
+        if ($stateFields !== [] && $temporalFields === [] && $confidence === 'high' && $classification === 'transactional') {
+            $confidence = 'medium';
+        }
+
         $rootScore = $this->rootScore(
             $classification,
-            count($incoming),
-            count($outgoing),
+            $inCount,
+            $outCount,
             count($lifecycle),
             count($nonStructural),
             (bool) ($info['hasPrimaryKey'] ?? false),
             $autoIncrementPk,
             $cascadeIncoming
         );
+
+        $automatic = [
+            'classification' => $classification,
+            'classificationLabel' => $this->label($classification),
+            'confidence' => $confidence,
+            'rootScore' => $rootScore,
+        ];
+        $alternatives = [];
+        foreach ($scores as $role => $score) {
+            if ($role !== $classification && $score > 0 && $topScore - $score <= 2) {
+                $alternatives[] = ['classification' => $role, 'label' => $this->label($role), 'score' => $score];
+            }
+        }
+        $confirmed = !(bool) ($info['isView'] ?? false)
+            && in_array($confirmedRole, DomainRoleRepository::ROLES, true);
+        if ($confirmed) {
+            $classification = $confirmedRole;
+            $rootScore = $this->rootScore($classification, $inCount, $outCount, count($lifecycle),
+                $meaningfulCount, (bool) ($info['hasPrimaryKey'] ?? false), $autoIncrementPk, $cascadeIncoming);
+            $evidence[] = 'Role explicitly confirmed by the user. Scores and confidence describe the automatic proposal.';
+        }
 
         $rootCandidate = !in_array($classification, ['pivot', 'lookup', 'dependent', 'view'], true)
             && $rootScore >= 8;
@@ -436,13 +582,16 @@ final class DomainAnalyzer
             'table' => $table,
             'classification' => $classification,
             'classificationLabel' => $this->label($classification),
+            'classificationSource' => $confirmed ? 'confirmed' : 'automatic',
+            'automatic' => $automatic,
+            'alternatives' => $alternatives,
             'confidence' => $confidence,
             'rootCandidate' => $rootCandidate,
             'rootScore' => $rootScore,
             'parents' => $parentTables,
             'children' => $childTables,
-            'outgoingCount' => count($outgoing),
-            'incomingCount' => count($incoming),
+            'outgoingCount' => $outCount,
+            'incomingCount' => $inCount,
             'lifecycleFields' => $lifecycle,
             'stateFields' => $stateFields,
             'meaningfulColumns' => $nonStructural,
@@ -463,52 +612,47 @@ final class DomainAnalyzer
      */
     private function stateColumns(array $columnNames): array
     {
-        $matches = [];
-
-        foreach ($columnNames as $column) {
-            if (
-                preg_match(
-                    '/(^|_)(status|state|stato|stage|phase|fase)(_|$)/i',
-                    $column
-                ) === 1
-            ) {
-                $matches[] = $column;
-            }
-        }
-
-        return array_values(array_unique($matches));
+        $normalized = array_map($this->normalizeColumn(...), $columnNames);
+        $geographic = count(array_intersect($normalized, ['city', 'country', 'postal_code', 'zip_code'])) >= 2;
+        return array_values(array_filter($columnNames, function (string $column) use ($geographic): bool {
+            $name = $this->normalizeColumn($column);
+            // An explicit geographic compound is independent of surrounding columns.
+            // Anchor at the end so workflow/event names are not broadly suppressed.
+            return preg_match('/(^|_)state_province$/', $name) !== 1
+                && !($geographic && $name === 'state')
+                && preg_match('/(^|_)(status|state|stato|stage|phase|fase)(_|$)/', $name) === 1;
+        }));
     }
 
-    /** @param list<string> $columnNames */
+    private function normalizeColumn(string $column): string
+    {
+        $column = preg_replace('/([A-Z]+)([A-Z][a-z])/', '$1_$2', $column);
+        return strtolower(preg_replace('/([a-z0-9])([A-Z])/', '$1_$2', $column));
+    }
+
+    /** Preserve database spelling in output; normalize only for recognition. */
     private function lifecycleColumns(array $columnNames): array
     {
-        $matches = [];
-
-        foreach ($columnNames as $column) {
-            if (in_array($column, self::TECHNICAL_COLUMNS, true)) {
-                continue;
-            }
-
-            /*
-             * Lifecycle means structural state/event evidence, not every column.
-             * State-capable fields are separated by stateColumns(); temporal
-             * fields remain event/lifecycle signals only.
-             * containing a domain word. Examples that DO match:
-             *   rental_date, return_date, payment_date, closed_at, status
-             * Examples that DO NOT match:
-             *   rental_rate, rental_duration, replacement_cost
-             */
-            if (
-                preg_match('/(^|_)(status|state)($|_)/i', $column) === 1
-                || preg_match('/(^|_)(closed|cancelled|canceled|returned|return|started|ended|completed|paid|approved|rejected)(_|$)/i', $column) === 1
-                || preg_match('/(^|_)(date|datetime|timestamp|time)$/i', $column) === 1
-                || preg_match('/_(date|datetime|timestamp|time|at|on)$/i', $column) === 1
-            ) {
-                $matches[] = $column;
+        $states = $this->stateColumns($columnNames);
+        $normalized = array_map($this->normalizeColumn(...), $columnNames);
+        $validity = [];
+        // Require a recognizable pair, not arbitrary columns ending in from/to.
+        foreach (['valid', 'effective'] as $prefix) {
+            if (in_array($prefix . '_from', $normalized, true) && in_array($prefix . '_to', $normalized, true)) {
+                $validity[] = $prefix . '_from';
+                $validity[] = $prefix . '_to';
             }
         }
-
-        return array_values(array_unique($matches));
+        return array_values(array_filter($columnNames, function (string $column) use ($states, $validity): bool {
+            $name = $this->normalizeColumn($column);
+            if (in_array($name, self::TECHNICAL_COLUMNS, true)) {
+                return false;
+            }
+            return in_array($column, $states, true)
+                || in_array($name, $validity, true)
+                || preg_match('/_(date|datetime|timestamp|time|at|on)$/', $name) === 1
+                || in_array($name, ['date', 'datetime', 'timestamp', 'time'], true);
+        }));
     }
 
     /**

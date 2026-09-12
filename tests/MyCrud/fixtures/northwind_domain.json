@@ -1,0 +1,1103 @@
+{
+  "tables": {
+    "customers": {
+      "name": "customers",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "company",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "extra": ""
+        },
+        {
+          "name": "email_address",
+          "extra": ""
+        },
+        {
+          "name": "job_title",
+          "extra": ""
+        },
+        {
+          "name": "business_phone",
+          "extra": ""
+        },
+        {
+          "name": "home_phone",
+          "extra": ""
+        },
+        {
+          "name": "mobile_phone",
+          "extra": ""
+        },
+        {
+          "name": "fax_number",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "extra": ""
+        },
+        {
+          "name": "state_province",
+          "extra": ""
+        },
+        {
+          "name": "zip_postal_code",
+          "extra": ""
+        },
+        {
+          "name": "country_region",
+          "extra": ""
+        },
+        {
+          "name": "web_page",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "extra": ""
+        },
+        {
+          "name": "attachments",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "employees": {
+      "name": "employees",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "company",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "extra": ""
+        },
+        {
+          "name": "email_address",
+          "extra": ""
+        },
+        {
+          "name": "job_title",
+          "extra": ""
+        },
+        {
+          "name": "business_phone",
+          "extra": ""
+        },
+        {
+          "name": "home_phone",
+          "extra": ""
+        },
+        {
+          "name": "mobile_phone",
+          "extra": ""
+        },
+        {
+          "name": "fax_number",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "extra": ""
+        },
+        {
+          "name": "state_province",
+          "extra": ""
+        },
+        {
+          "name": "zip_postal_code",
+          "extra": ""
+        },
+        {
+          "name": "country_region",
+          "extra": ""
+        },
+        {
+          "name": "web_page",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "extra": ""
+        },
+        {
+          "name": "attachments",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "privileges": {
+      "name": "privileges",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "privilege_name",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "employee_privileges": {
+      "name": "employee_privileges",
+      "columns": [
+        {
+          "name": "employee_id",
+          "extra": ""
+        },
+        {
+          "name": "privilege_id",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "employee_id",
+        "privilege_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "inventory_transaction_types": {
+      "name": "inventory_transaction_types",
+      "columns": [
+        {
+          "name": "id",
+          "extra": ""
+        },
+        {
+          "name": "type_name",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "shippers": {
+      "name": "shippers",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "company",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "extra": ""
+        },
+        {
+          "name": "email_address",
+          "extra": ""
+        },
+        {
+          "name": "job_title",
+          "extra": ""
+        },
+        {
+          "name": "business_phone",
+          "extra": ""
+        },
+        {
+          "name": "home_phone",
+          "extra": ""
+        },
+        {
+          "name": "mobile_phone",
+          "extra": ""
+        },
+        {
+          "name": "fax_number",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "extra": ""
+        },
+        {
+          "name": "state_province",
+          "extra": ""
+        },
+        {
+          "name": "zip_postal_code",
+          "extra": ""
+        },
+        {
+          "name": "country_region",
+          "extra": ""
+        },
+        {
+          "name": "web_page",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "extra": ""
+        },
+        {
+          "name": "attachments",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "orders_tax_status": {
+      "name": "orders_tax_status",
+      "columns": [
+        {
+          "name": "id",
+          "extra": ""
+        },
+        {
+          "name": "tax_status_name",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "orders_status": {
+      "name": "orders_status",
+      "columns": [
+        {
+          "name": "id",
+          "extra": ""
+        },
+        {
+          "name": "status_name",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "orders": {
+      "name": "orders",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "employee_id",
+          "extra": ""
+        },
+        {
+          "name": "customer_id",
+          "extra": ""
+        },
+        {
+          "name": "order_date",
+          "extra": ""
+        },
+        {
+          "name": "shipped_date",
+          "extra": ""
+        },
+        {
+          "name": "shipper_id",
+          "extra": ""
+        },
+        {
+          "name": "ship_name",
+          "extra": ""
+        },
+        {
+          "name": "ship_address",
+          "extra": ""
+        },
+        {
+          "name": "ship_city",
+          "extra": ""
+        },
+        {
+          "name": "ship_state_province",
+          "extra": ""
+        },
+        {
+          "name": "ship_zip_postal_code",
+          "extra": ""
+        },
+        {
+          "name": "ship_country_region",
+          "extra": ""
+        },
+        {
+          "name": "shipping_fee",
+          "extra": ""
+        },
+        {
+          "name": "taxes",
+          "extra": ""
+        },
+        {
+          "name": "payment_type",
+          "extra": ""
+        },
+        {
+          "name": "paid_date",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "extra": ""
+        },
+        {
+          "name": "tax_rate",
+          "extra": ""
+        },
+        {
+          "name": "tax_status_id",
+          "extra": ""
+        },
+        {
+          "name": "status_id",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "products": {
+      "name": "products",
+      "columns": [
+        {
+          "name": "supplier_ids",
+          "extra": ""
+        },
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "product_code",
+          "extra": ""
+        },
+        {
+          "name": "product_name",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "extra": ""
+        },
+        {
+          "name": "standard_cost",
+          "extra": ""
+        },
+        {
+          "name": "list_price",
+          "extra": ""
+        },
+        {
+          "name": "reorder_level",
+          "extra": ""
+        },
+        {
+          "name": "target_level",
+          "extra": ""
+        },
+        {
+          "name": "quantity_per_unit",
+          "extra": ""
+        },
+        {
+          "name": "discontinued",
+          "extra": ""
+        },
+        {
+          "name": "minimum_reorder_quantity",
+          "extra": ""
+        },
+        {
+          "name": "category",
+          "extra": ""
+        },
+        {
+          "name": "attachments",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "purchase_order_status": {
+      "name": "purchase_order_status",
+      "columns": [
+        {
+          "name": "id",
+          "extra": ""
+        },
+        {
+          "name": "status",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "suppliers": {
+      "name": "suppliers",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "company",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "extra": ""
+        },
+        {
+          "name": "email_address",
+          "extra": ""
+        },
+        {
+          "name": "job_title",
+          "extra": ""
+        },
+        {
+          "name": "business_phone",
+          "extra": ""
+        },
+        {
+          "name": "home_phone",
+          "extra": ""
+        },
+        {
+          "name": "mobile_phone",
+          "extra": ""
+        },
+        {
+          "name": "fax_number",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "extra": ""
+        },
+        {
+          "name": "state_province",
+          "extra": ""
+        },
+        {
+          "name": "zip_postal_code",
+          "extra": ""
+        },
+        {
+          "name": "country_region",
+          "extra": ""
+        },
+        {
+          "name": "web_page",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "extra": ""
+        },
+        {
+          "name": "attachments",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "purchase_orders": {
+      "name": "purchase_orders",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "supplier_id",
+          "extra": ""
+        },
+        {
+          "name": "created_by",
+          "extra": ""
+        },
+        {
+          "name": "submitted_date",
+          "extra": ""
+        },
+        {
+          "name": "creation_date",
+          "extra": ""
+        },
+        {
+          "name": "status_id",
+          "extra": ""
+        },
+        {
+          "name": "expected_date",
+          "extra": ""
+        },
+        {
+          "name": "shipping_fee",
+          "extra": ""
+        },
+        {
+          "name": "taxes",
+          "extra": ""
+        },
+        {
+          "name": "payment_date",
+          "extra": ""
+        },
+        {
+          "name": "payment_amount",
+          "extra": ""
+        },
+        {
+          "name": "payment_method",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "extra": ""
+        },
+        {
+          "name": "approved_by",
+          "extra": ""
+        },
+        {
+          "name": "approved_date",
+          "extra": ""
+        },
+        {
+          "name": "submitted_by",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "inventory_transactions": {
+      "name": "inventory_transactions",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "transaction_type",
+          "extra": ""
+        },
+        {
+          "name": "transaction_created_date",
+          "extra": ""
+        },
+        {
+          "name": "transaction_modified_date",
+          "extra": ""
+        },
+        {
+          "name": "product_id",
+          "extra": ""
+        },
+        {
+          "name": "quantity",
+          "extra": ""
+        },
+        {
+          "name": "purchase_order_id",
+          "extra": ""
+        },
+        {
+          "name": "customer_order_id",
+          "extra": ""
+        },
+        {
+          "name": "comments",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "invoices": {
+      "name": "invoices",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "order_id",
+          "extra": ""
+        },
+        {
+          "name": "invoice_date",
+          "extra": ""
+        },
+        {
+          "name": "due_date",
+          "extra": ""
+        },
+        {
+          "name": "tax",
+          "extra": ""
+        },
+        {
+          "name": "shipping",
+          "extra": ""
+        },
+        {
+          "name": "amount_due",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "order_details_status": {
+      "name": "order_details_status",
+      "columns": [
+        {
+          "name": "id",
+          "extra": ""
+        },
+        {
+          "name": "status_name",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "order_details": {
+      "name": "order_details",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "order_id",
+          "extra": ""
+        },
+        {
+          "name": "product_id",
+          "extra": ""
+        },
+        {
+          "name": "quantity",
+          "extra": ""
+        },
+        {
+          "name": "unit_price",
+          "extra": ""
+        },
+        {
+          "name": "discount",
+          "extra": ""
+        },
+        {
+          "name": "status_id",
+          "extra": ""
+        },
+        {
+          "name": "date_allocated",
+          "extra": ""
+        },
+        {
+          "name": "purchase_order_id",
+          "extra": ""
+        },
+        {
+          "name": "inventory_id",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "purchase_order_details": {
+      "name": "purchase_order_details",
+      "columns": [
+        {
+          "name": "id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "purchase_order_id",
+          "extra": ""
+        },
+        {
+          "name": "product_id",
+          "extra": ""
+        },
+        {
+          "name": "quantity",
+          "extra": ""
+        },
+        {
+          "name": "unit_cost",
+          "extra": ""
+        },
+        {
+          "name": "date_received",
+          "extra": ""
+        },
+        {
+          "name": "posted_to_inventory",
+          "extra": ""
+        },
+        {
+          "name": "inventory_id",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "sales_reports": {
+      "name": "sales_reports",
+      "columns": [
+        {
+          "name": "group_by",
+          "extra": ""
+        },
+        {
+          "name": "display",
+          "extra": ""
+        },
+        {
+          "name": "title",
+          "extra": ""
+        },
+        {
+          "name": "filter_row_source",
+          "extra": ""
+        },
+        {
+          "name": "default",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "group_by"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "strings": {
+      "name": "strings",
+      "columns": [
+        {
+          "name": "string_id",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "string_data",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "string_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    }
+  },
+  "relations": [
+    {
+      "childTable": "employee_privileges",
+      "parentTable": "employees",
+      "childColumn": "employee_id",
+      "parentColumn": "id",
+      "constraintName": "fk_employee_privileges_employees1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "employee_privileges",
+      "parentTable": "privileges",
+      "childColumn": "privilege_id",
+      "parentColumn": "id",
+      "constraintName": "fk_employee_privileges_privileges1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "orders",
+      "parentTable": "customers",
+      "childColumn": "customer_id",
+      "parentColumn": "id",
+      "constraintName": "fk_orders_customers",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "orders",
+      "parentTable": "employees",
+      "childColumn": "employee_id",
+      "parentColumn": "id",
+      "constraintName": "fk_orders_employees1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "orders",
+      "parentTable": "shippers",
+      "childColumn": "shipper_id",
+      "parentColumn": "id",
+      "constraintName": "fk_orders_shippers1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "orders",
+      "parentTable": "orders_tax_status",
+      "childColumn": "tax_status_id",
+      "parentColumn": "id",
+      "constraintName": "fk_orders_orders_tax_status1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "orders",
+      "parentTable": "orders_status",
+      "childColumn": "status_id",
+      "parentColumn": "id",
+      "constraintName": "fk_orders_orders_status1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "purchase_orders",
+      "parentTable": "employees",
+      "childColumn": "created_by",
+      "parentColumn": "id",
+      "constraintName": "fk_purchase_orders_employees1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "purchase_orders",
+      "parentTable": "purchase_order_status",
+      "childColumn": "status_id",
+      "parentColumn": "id",
+      "constraintName": "fk_purchase_orders_purchase_order_status1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "purchase_orders",
+      "parentTable": "suppliers",
+      "childColumn": "supplier_id",
+      "parentColumn": "id",
+      "constraintName": "fk_purchase_orders_suppliers1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "inventory_transactions",
+      "parentTable": "orders",
+      "childColumn": "customer_order_id",
+      "parentColumn": "id",
+      "constraintName": "fk_inventory_transactions_orders1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "inventory_transactions",
+      "parentTable": "products",
+      "childColumn": "product_id",
+      "parentColumn": "id",
+      "constraintName": "fk_inventory_transactions_products1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "inventory_transactions",
+      "parentTable": "purchase_orders",
+      "childColumn": "purchase_order_id",
+      "parentColumn": "id",
+      "constraintName": "fk_inventory_transactions_purchase_orders1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "inventory_transactions",
+      "parentTable": "inventory_transaction_types",
+      "childColumn": "transaction_type",
+      "parentColumn": "id",
+      "constraintName": "fk_inventory_transactions_inventory_transaction_types1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "invoices",
+      "parentTable": "orders",
+      "childColumn": "order_id",
+      "parentColumn": "id",
+      "constraintName": "fk_invoices_orders1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "order_details",
+      "parentTable": "orders",
+      "childColumn": "order_id",
+      "parentColumn": "id",
+      "constraintName": "fk_order_details_orders1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "order_details",
+      "parentTable": "products",
+      "childColumn": "product_id",
+      "parentColumn": "id",
+      "constraintName": "fk_order_details_products1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "order_details",
+      "parentTable": "order_details_status",
+      "childColumn": "status_id",
+      "parentColumn": "id",
+      "constraintName": "fk_order_details_order_details_status1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "purchase_order_details",
+      "parentTable": "inventory_transactions",
+      "childColumn": "inventory_id",
+      "parentColumn": "id",
+      "constraintName": "fk_purchase_order_details_inventory_transactions1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "purchase_order_details",
+      "parentTable": "products",
+      "childColumn": "product_id",
+      "parentColumn": "id",
+      "constraintName": "fk_purchase_order_details_products1",
+      "deleteRule": "NO ACTION"
+    },
+    {
+      "childTable": "purchase_order_details",
+      "parentTable": "purchase_orders",
+      "childColumn": "purchase_order_id",
+      "parentColumn": "id",
+      "constraintName": "fk_purchase_order_details_purchase_orders1",
+      "deleteRule": "NO ACTION"
+    }
+  ]
+}

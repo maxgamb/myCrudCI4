@@ -156,3 +156,100 @@ It is intentionally smaller than the web Controller/Service guidance:
 - SQL VIEW API controllers are explicitly read-only;
 - `BaseApiController` remains generic and receives no resource-specific Domain block;
 - business rules, SQL and cross-resource persistence remain outside the API Controller.
+
+## Sparse resources and cycles
+
+Sparse payload alone is not strong dependency evidence when a non-pivot resource
+has a generated identity independent of its FKs, no outgoing ON DELETE CASCADE,
+and references from at least two distinct tables outside its strongly connected
+component. In that case the analyzer suppresses the sparse-multiple-parent
+Dependent bonus and Master penalty. Other role scores remain applicable.
+
+Cycle membership alone never promotes a resource. For example, in Sakila,
+`store` has independent references from `customer` and `inventory` outside its
+cycle with `staff`; `inventory` still has only one referencing table and remains
+dependent. This is a structural hypothesis, not proof of business ownership.
+
+FK counts and cascade counts count constraints, not individual columns of a
+composite FK. Column rows remain available to identify structural columns and
+render the graph. A composite PK supports Pivot classification only when all
+its columns are foreign-key columns.
+
+## Naming conventions, temporal evidence and attributed relations
+
+Column recognition normalizes camelCase, PascalCase and snake_case internally;
+reported lifecycle/state fields retain their exact database spelling. Audit fields
+such as `createdAt`, `updatedAt` and `createDate` remain technical fields.
+
+Temporal suffixes (for example `paymentDate` or `closed_at`) supply event hints.
+A bare state field does not establish an event or state machine. A bare `state`
+with at least two geographic companions (`city`, `country`, `postalCode` /
+`postal_code`, `zipCode` / `zip_code`) is excluded from both lifecycle and state
+fields. Explicit fields such as `workflowState` are retained. This context rule
+is heuristic; temporal names and state names do not prove business semantics.
+
+A single parent can support Transactional classification when a temporal field
+and additional non-lifecycle payload are present. Multiple temporal fields, or
+a temporal field accompanied by a state field, provide further evidence.
+State-only transactional results cannot receive high confidence.
+
+A key formed by foreign keys strongly supports a simple Pivot only with at most
+one non-technical payload column. With multiple payload columns it instead adds
+Dependent evidence while leaving Transactional eligible. The payload threshold
+is a structural approximation, not an inference about quantities or prices.
+
+Metadata-only regression fixtures cover all eight ClassicModels objects and all
+23 Sakila objects, including renamed tables and snake_case variants. Expected
+ClassicModels roles include Transactional orders/payments and Dependent
+orderdetails; geographic state fields do not contribute to root scores.
+
+## Paired validity bounds
+
+Paired `valid_from`/`valid_to` and `effective_from`/`effective_to` columns are
+recognized as temporal hints, including camelCase and PascalCase spellings.
+Both bounds must exist as schema columns (values may be null); a lone bound,
+a mixed pair or arbitrary `from`/`to` suffixes do not qualify. Recognition does
+not add state fields or change scoring weights. Existing parent, payload and
+cascade evidence continues to compete with temporal evidence.
+
+The synthetic dbdeployer fixture now classifies salaries as Transactional (12)
+versus Dependent (8), retaining the cascade evidence. Its other 14 roles remain
+unchanged. Catalog ambiguities are deliberately not retuned.
+
+An offline check of dalers/mywind northwind.sql (20 tables, 21 FK column rows)
+reveals unresolved cases: orders is Master with low confidence, purchase_order_details is
+Master with low confidence. The Northwind test records known behavior rather
+than endorsing those roles. See domain-analyzer-validation.md for provenance
+and results. No Northwind SQL was executed or imported.
+
+## Persistent role confirmation
+
+Each resource card shows the automatic proposal, its confidence, and alternative
+roles within two score points of the winner. Select a role and Save choice to
+confirm it (including the same role as the proposal). Select Automatic to remove
+the confirmation. SQL views cannot be reclassified as writable resources.
+
+Choices are stored as atomic JSON files under app/MyCrudConfig/Domain, isolated
+by driver, host, port, database and table prefix, then by table. Changing the
+active database does not transfer choices. A form from a different database is
+rejected; unknown tables and invalid roles are rejected server-side. The POST
+uses the existing CSRF protection. Read-only analyses do not create files.
+
+The effective role drives summary, graph, root eligibility and development/AI
+guidance. Root scores are recalculated for that role, not manually confirmed.
+Scores, confidence and close alternatives always describe the automatic proposal;
+confirmation does not increase algorithmic confidence. Automatic provenance is
+retained in the analysis and AI context. Existing generated code is not rewritten.
+
+A confirmation persists until reset; schema changes do not automatically expire
+it. Review saved choices after migrations or reusing a database/table name.
+Configuration storage failures are reported rather than silently claiming success.
+
+## Explicit geographic state/province fields
+
+`state_province` and prefixed variants such as `ship_state_province` and
+`billing_state_province` are excluded from state/lifecycle hints, including
+camelCase, PascalCase and uppercase spellings. This narrowly matches the entire
+geographic suffix; `workflow_state`, `shipping_status` and operational dates
+remain eligible. A bare `state` still uses the existing geographic-context rule.
+No scoring weights or persisted role confirmations are changed.

@@ -1,5 +1,11 @@
 <?= $this->extend('layouts/default_crud') ?>
 <?= $this->section('content') ?>
+<?php if (session()->getFlashdata('message')): ?>
+    <div class="alert alert-success" role="status"><?= esc(session()->getFlashdata('message')) ?></div>
+<?php endif; ?>
+<?php if (session()->getFlashdata('error')): ?>
+    <div class="alert alert-danger" role="alert"><?= esc(session()->getFlashdata('error')) ?></div>
+<?php endif; ?>
 <?php
 $summary = (array) ($analysis['summary'] ?? []);
 $resources = (array) ($analysis['resources'] ?? []);
@@ -202,7 +208,7 @@ $developmentGuidance = static function (array $resource) use ($isPotentialRoot):
                         <th>Parents</th>
                         <th>Children</th>
                         <th>Lifecycle</th>
-                        <th>Confidence</th>
+                        <th>Automatic confidence</th>
                         <th class="text-end">Root</th>
                     </tr>
                     </thead>
@@ -214,7 +220,7 @@ $developmentGuidance = static function (array $resource) use ($isPotentialRoot):
                                     <?= esc($resource['table']) ?>
                                 </a>
                             </td>
-                            <td><span class="badge <?= $badgeClass((string) $resource['classification']) ?>"><?= esc($resource['classificationLabel']) ?></span></td>
+                            <td><span class="badge <?= $badgeClass((string) $resource['classification']) ?>"><?= esc($resource['classificationLabel']) ?></span><?php if (($resource['classificationSource'] ?? '') === 'confirmed'): ?><small class="d-block text-success">Confirmed by you</small><?php endif; ?></td>
                             <td class="small"><?= esc(implode(', ', (array) $resource['parents']) ?: '—') ?></td>
                             <td class="small"><?= esc(implode(', ', (array) $resource['children']) ?: '—') ?></td>
                             <td class="small"><?= esc(implode(', ', (array) $resource['lifecycleFields']) ?: '—') ?></td>
@@ -261,7 +267,7 @@ $developmentGuidance = static function (array $resource) use ($isPotentialRoot):
 </div>
 
 <h2 class="h4 mb-1">Resource analysis &amp; development guidance</h2>
-<p class="text-muted mb-3">Structural Role + Structural Root + relations + lifecycle are translated into developer guidance. This preview does not modify generated code.</p>
+<p class="text-muted mb-3">The effective role, structural root and relations are translated into developer guidance. Confirmed roles are reused in later analyses; confidence always describes the automatic proposal. This preview does not modify generated code.</p>
 <div class="row g-3 mb-4">
     <?php foreach ($resources as $resource): ?>
         <div class="col-lg-6" id="resource-<?= esc($resource['table']) ?>">
@@ -271,9 +277,10 @@ $developmentGuidance = static function (array $resource) use ($isPotentialRoot):
                         <strong><?= esc($resource['table']) ?></strong>
                         <span class="badge <?= $badgeClass((string) $resource['classification']) ?> ms-1"><?= esc($resource['classificationLabel']) ?></span>
                     </div>
-                    <span class="badge <?= $confidenceClass((string) $resource['confidence']) ?>"><?= esc(strtoupper((string) $resource['confidence'])) ?></span>
+                    <span class="badge <?= $confidenceClass((string) $resource['confidence']) ?>"><?= esc(strtoupper((string) $resource['confidence'])) ?> · automatic</span>
                 </div>
                 <div class="card-body">
+                    <?= view('mycrud/domain_role_form', ['resource' => $resource, 'scope' => $analysis['configurationScope'] ?? '']) ?>
                     <div class="row g-2 small mb-3">
                         <div class="col-6"><span class="text-muted">Parents:</span> <strong><?= (int) $resource['outgoingCount'] ?></strong></div>
                         <div class="col-6"><span class="text-muted">Children:</span> <strong><?= (int) $resource['incomingCount'] ?></strong></div>

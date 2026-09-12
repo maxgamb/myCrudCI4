@@ -1,0 +1,1001 @@
+{
+  "contracts": {
+    "info": {
+      "name": "contracts",
+      "columns": [
+        {
+          "name": "contract_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "employee_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "contract_type",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "weekly_hours",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "contract_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "contracts",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_contract_employee",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "in": [],
+    "component": [
+      "contracts"
+    ]
+  },
+  "departments": {
+    "info": {
+      "name": "departments",
+      "columns": [
+        {
+          "name": "department_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "department_name",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "department_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "employees",
+        "childColumn": "department_id",
+        "parentTable": "departments",
+        "constraintName": "fk_employee_department",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "employee_job_history",
+        "childColumn": "department_id",
+        "parentTable": "departments",
+        "constraintName": "fk_job_history_department",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "projects",
+        "childColumn": "department_id",
+        "parentTable": "departments",
+        "constraintName": "fk_project_department",
+        "deleteRule": "SET NULL"
+      }
+    ],
+    "component": [
+      "departments"
+    ]
+  },
+  "employee_job_history": {
+    "info": {
+      "name": "employee_job_history",
+      "columns": [
+        {
+          "name": "job_history_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "employee_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "job_title_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "department_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "reason",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "job_history_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employee_job_history",
+        "childColumn": "department_id",
+        "parentTable": "departments",
+        "constraintName": "fk_job_history_department",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "employee_job_history",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_job_history_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_job_history",
+        "childColumn": "job_title_id",
+        "parentTable": "job_titles",
+        "constraintName": "fk_job_history_title",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "employee_job_history"
+    ]
+  },
+  "employee_leaves": {
+    "info": {
+      "name": "employee_leaves",
+      "columns": [
+        {
+          "name": "leave_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "employee_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "leave_type_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "status",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "leave_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employee_leaves",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_leave_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_leaves",
+        "childColumn": "leave_type_id",
+        "parentTable": "leave_types",
+        "constraintName": "fk_leave_type",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "employee_leaves"
+    ]
+  },
+  "employee_locations": {
+    "info": {
+      "name": "employee_locations",
+      "columns": [
+        {
+          "name": "employee_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "location_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "employee_id",
+        "location_id",
+        "start_date"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employee_locations",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_employee_locations_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_locations",
+        "childColumn": "location_id",
+        "parentTable": "locations",
+        "constraintName": "fk_employee_locations_location",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "employee_locations"
+    ]
+  },
+  "employee_managers": {
+    "info": {
+      "name": "employee_managers",
+      "columns": [
+        {
+          "name": "employee_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "manager_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "employee_id",
+        "manager_id",
+        "start_date"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employee_managers",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_manager_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_managers",
+        "childColumn": "manager_id",
+        "parentTable": "employees",
+        "constraintName": "fk_manager_manager",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "employee_managers"
+    ]
+  },
+  "employee_skills": {
+    "info": {
+      "name": "employee_skills",
+      "columns": [
+        {
+          "name": "employee_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "skill_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "proficiency_level",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "acquired_date",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "employee_id",
+        "skill_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employee_skills",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_employee_skill_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_skills",
+        "childColumn": "skill_id",
+        "parentTable": "skills",
+        "constraintName": "fk_employee_skill_skill",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "in": [],
+    "component": [
+      "employee_skills"
+    ]
+  },
+  "employees": {
+    "info": {
+      "name": "employees",
+      "columns": [
+        {
+          "name": "employee_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "employee_code",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "email",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "phone",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "date_of_birth",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "hire_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "termination_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "gender",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "department_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "job_title_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "location_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "status",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "employee_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employees",
+        "childColumn": "department_id",
+        "parentTable": "departments",
+        "constraintName": "fk_employee_department",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "employees",
+        "childColumn": "job_title_id",
+        "parentTable": "job_titles",
+        "constraintName": "fk_employee_job_title",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "employees",
+        "childColumn": "location_id",
+        "parentTable": "locations",
+        "constraintName": "fk_employee_location",
+        "deleteRule": "SET NULL"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "project_assignments",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_assignment_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "contracts",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_contract_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_locations",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_employee_locations_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_skills",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_employee_skill_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_job_history",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_job_history_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_leaves",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_leave_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_managers",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_manager_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "employee_managers",
+        "childColumn": "manager_id",
+        "parentTable": "employees",
+        "constraintName": "fk_manager_manager",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "projects",
+        "childColumn": "project_manager_id",
+        "parentTable": "employees",
+        "constraintName": "fk_project_manager",
+        "deleteRule": "SET NULL"
+      },
+      {
+        "childTable": "salaries",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_salary_employee",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "component": [
+      "employees"
+    ]
+  },
+  "job_titles": {
+    "info": {
+      "name": "job_titles",
+      "columns": [
+        {
+          "name": "job_title_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "title_name",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "job_title_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "employees",
+        "childColumn": "job_title_id",
+        "parentTable": "job_titles",
+        "constraintName": "fk_employee_job_title",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "employee_job_history",
+        "childColumn": "job_title_id",
+        "parentTable": "job_titles",
+        "constraintName": "fk_job_history_title",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "job_titles"
+    ]
+  },
+  "leave_types": {
+    "info": {
+      "name": "leave_types",
+      "columns": [
+        {
+          "name": "leave_type_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "leave_type_name",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "paid",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "leave_type_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "employee_leaves",
+        "childColumn": "leave_type_id",
+        "parentTable": "leave_types",
+        "constraintName": "fk_leave_type",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "leave_types"
+    ]
+  },
+  "locations": {
+    "info": {
+      "name": "locations",
+      "columns": [
+        {
+          "name": "location_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "location_name",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "postal_code",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "country",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "location_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "employees",
+        "childColumn": "location_id",
+        "parentTable": "locations",
+        "constraintName": "fk_employee_location",
+        "deleteRule": "SET NULL"
+      },
+      {
+        "childTable": "employee_locations",
+        "childColumn": "location_id",
+        "parentTable": "locations",
+        "constraintName": "fk_employee_locations_location",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "locations"
+    ]
+  },
+  "project_assignments": {
+    "info": {
+      "name": "project_assignments",
+      "columns": [
+        {
+          "name": "project_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "employee_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "role_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "allocation_percentage",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "project_id",
+        "employee_id",
+        "start_date"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "project_assignments",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_assignment_employee",
+        "deleteRule": "CASCADE"
+      },
+      {
+        "childTable": "project_assignments",
+        "childColumn": "project_id",
+        "parentTable": "projects",
+        "constraintName": "fk_assignment_project",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "in": [],
+    "component": [
+      "project_assignments"
+    ]
+  },
+  "projects": {
+    "info": {
+      "name": "projects",
+      "columns": [
+        {
+          "name": "project_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "project_code",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "project_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "start_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "end_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "department_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "project_manager_id",
+          "columnKey": "MUL",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "project_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "projects",
+        "childColumn": "department_id",
+        "parentTable": "departments",
+        "constraintName": "fk_project_department",
+        "deleteRule": "SET NULL"
+      },
+      {
+        "childTable": "projects",
+        "childColumn": "project_manager_id",
+        "parentTable": "employees",
+        "constraintName": "fk_project_manager",
+        "deleteRule": "SET NULL"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "project_assignments",
+        "childColumn": "project_id",
+        "parentTable": "projects",
+        "constraintName": "fk_assignment_project",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "component": [
+      "projects"
+    ]
+  },
+  "salaries": {
+    "info": {
+      "name": "salaries",
+      "columns": [
+        {
+          "name": "salary_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "employee_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "salary_amount",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "currency",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "valid_from",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "valid_to",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "salary_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "salaries",
+        "childColumn": "employee_id",
+        "parentTable": "employees",
+        "constraintName": "fk_salary_employee",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "in": [],
+    "component": [
+      "salaries"
+    ]
+  },
+  "skills": {
+    "info": {
+      "name": "skills",
+      "columns": [
+        {
+          "name": "skill_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "skill_name",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "skill_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "employee_skills",
+        "childColumn": "skill_id",
+        "parentTable": "skills",
+        "constraintName": "fk_employee_skill_skill",
+        "deleteRule": "CASCADE"
+      }
+    ],
+    "component": [
+      "skills"
+    ]
+  }
+}

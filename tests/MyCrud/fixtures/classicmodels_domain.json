@@ -1,0 +1,567 @@
+{
+  "customers": {
+    "info": {
+      "name": "customers",
+      "columns": [
+        {
+          "name": "customerNumber",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "customerName",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "contactLastName",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "contactFirstName",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "phone",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "addressLine1",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "addressLine2",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "state",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "postalCode",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "country",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "salesRepEmployeeNumber",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "creditLimit",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "customerNumber"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "customers",
+        "childColumn": "salesRepEmployeeNumber",
+        "parentTable": "employees",
+        "constraintName": "customers_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "orders",
+        "childColumn": "customerNumber",
+        "parentTable": "customers",
+        "constraintName": "orders_ibfk_1",
+        "deleteRule": "NO ACTION"
+      },
+      {
+        "childTable": "payments",
+        "childColumn": "customerNumber",
+        "parentTable": "customers",
+        "constraintName": "payments_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "component": [
+      "customers"
+    ]
+  },
+  "employees": {
+    "info": {
+      "name": "employees",
+      "columns": [
+        {
+          "name": "employeeNumber",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "lastName",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "firstName",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "extension",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "email",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "officeCode",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "reportsTo",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "jobTitle",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "employeeNumber"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "employees",
+        "childColumn": "reportsTo",
+        "parentTable": "employees",
+        "constraintName": "employees_ibfk_1",
+        "deleteRule": "NO ACTION"
+      },
+      {
+        "childTable": "employees",
+        "childColumn": "officeCode",
+        "parentTable": "offices",
+        "constraintName": "employees_ibfk_2",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "customers",
+        "childColumn": "salesRepEmployeeNumber",
+        "parentTable": "employees",
+        "constraintName": "customers_ibfk_1",
+        "deleteRule": "NO ACTION"
+      },
+      {
+        "childTable": "employees",
+        "childColumn": "reportsTo",
+        "parentTable": "employees",
+        "constraintName": "employees_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "component": [
+      "employees"
+    ]
+  },
+  "offices": {
+    "info": {
+      "name": "offices",
+      "columns": [
+        {
+          "name": "officeCode",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "phone",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "addressLine1",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "addressLine2",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "state",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "country",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "postalCode",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "territory",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "officeCode"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "employees",
+        "childColumn": "officeCode",
+        "parentTable": "offices",
+        "constraintName": "employees_ibfk_2",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "component": [
+      "offices"
+    ]
+  },
+  "orderdetails": {
+    "info": {
+      "name": "orderdetails",
+      "columns": [
+        {
+          "name": "orderNumber",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "productCode",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "quantityOrdered",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "priceEach",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "orderLineNumber",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "orderNumber",
+        "productCode"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "orderdetails",
+        "childColumn": "orderNumber",
+        "parentTable": "orders",
+        "constraintName": "orderdetails_ibfk_1",
+        "deleteRule": "NO ACTION"
+      },
+      {
+        "childTable": "orderdetails",
+        "childColumn": "productCode",
+        "parentTable": "products",
+        "constraintName": "orderdetails_ibfk_2",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "in": [],
+    "component": [
+      "orderdetails"
+    ]
+  },
+  "orders": {
+    "info": {
+      "name": "orders",
+      "columns": [
+        {
+          "name": "orderNumber",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "orderDate",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "requiredDate",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "shippedDate",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "status",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "comments",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "customerNumber",
+          "columnKey": "MUL",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "orderNumber"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "orders",
+        "childColumn": "customerNumber",
+        "parentTable": "customers",
+        "constraintName": "orders_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "orderdetails",
+        "childColumn": "orderNumber",
+        "parentTable": "orders",
+        "constraintName": "orderdetails_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "component": [
+      "orders"
+    ]
+  },
+  "payments": {
+    "info": {
+      "name": "payments",
+      "columns": [
+        {
+          "name": "customerNumber",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "checkNumber",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "paymentDate",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "amount",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "customerNumber",
+        "checkNumber"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "payments",
+        "childColumn": "customerNumber",
+        "parentTable": "customers",
+        "constraintName": "payments_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "in": [],
+    "component": [
+      "payments"
+    ]
+  },
+  "productlines": {
+    "info": {
+      "name": "productlines",
+      "columns": [
+        {
+          "name": "productLine",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "textDescription",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "htmlDescription",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "image",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "productLine"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "products",
+        "childColumn": "productLine",
+        "parentTable": "productlines",
+        "constraintName": "products_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "component": [
+      "productlines"
+    ]
+  },
+  "products": {
+    "info": {
+      "name": "products",
+      "columns": [
+        {
+          "name": "productCode",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "productName",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "productLine",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "productScale",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "productVendor",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "productDescription",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "quantityInStock",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "buyPrice",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "MSRP",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "productCode"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "products",
+        "childColumn": "productLine",
+        "parentTable": "productlines",
+        "constraintName": "products_ibfk_1",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "orderdetails",
+        "childColumn": "productCode",
+        "parentTable": "products",
+        "constraintName": "orderdetails_ibfk_2",
+        "deleteRule": "NO ACTION"
+      }
+    ],
+    "component": [
+      "products"
+    ]
+  }
+}

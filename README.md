@@ -1,7 +1,7 @@
 # myCrudCI4
 
-> **Version:** `2.9.4`
-> **Stable tag:** `v2.9.4`
+> **Version:** `2.9.5`
+> **Stable tag:** `v2.9.5`
 > GitHub Releases publication is separate from the Git tag; `mycrud:update` reads published releases.
 
 myCrudCI4 is a **database-driven application scaffolding system for CodeIgniter 4**.
@@ -280,7 +280,7 @@ The release regression matrix protects this distinction.
 ## 1. Clone the stable release
 
 ```bash
-git clone --branch v2.9.4 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.5 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 cd myCrudCI4
 ```
 
@@ -684,15 +684,19 @@ Resources should expose only operations supported by their actual schema and con
 
 ---
 
-# What is new in 2.9.4
+# What is new in 2.9.5
 
-Version 2.9.4 adds the following features and fixes to the 2.9.x architecture:
+Version 2.9.5 improves structural domain analysis and adds persistent user-confirmed roles:
 
-- interactive read-only Domain Graph with FK focus, filters, search, zoom and collapsible details;
-- reliable large Builder submissions that retain the final field settings;
-- stable release verification and source downloads through `mycrud:update`;
-- restored parent-table scrolling and Dashboard chart guidance;
-- aligned architecture/spatial regression tests and updated in-app documentation.
+- cycle-aware sparse-resource classification and constraint-based composite FK counts;
+- camelCase/PascalCase temporal fields, paired validity bounds and geographic-state filtering;
+- attributed relations distinguished from simple pivots, and single-parent event evidence;
+- database-scoped manual role confirmation with automatic provenance, close alternatives and reset;
+- effective roles shared by the graph, root estimates, development guidance and AI context;
+- regression fixtures for Sakila, ClassicModels, synthetic dbdeployer and Northwind.
+
+Classifications remain structural hypotheses. See [validation notes](docs/domain-analyzer-validation.md)
+for known ambiguities; confidence describes the automatic proposal even after confirmation.
 
 The existing capabilities remain available:
 
@@ -809,14 +813,14 @@ Application-facing labels and validation messages remain localizable through Cod
 Stable release:
 
 ```text
-myCrudCI4 2.9.4
-tag: v2.9.4
+myCrudCI4 2.9.5
+tag: v2.9.5
 ```
 
 Clone the stable tag:
 
 ```bash
-git clone --branch v2.9.4 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.5 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 ```
 
 Stable releases are intended to remain frozen. New development should start from a new development version rather than rewriting an already published release tag.

@@ -12,7 +12,7 @@ namespace App\Libraries\MyCrud;
  */
 final class MyCrudVersion
 {
-    public const VERSION = '2.9.4';
+    public const VERSION = '2.9.5';
 
     private function __construct()
     {

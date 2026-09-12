@@ -1,0 +1,1397 @@
+{
+  "actor": {
+    "info": {
+      "name": "actor",
+      "columns": [
+        {
+          "name": "actor_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "first_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "actor_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "film_actor",
+        "childColumn": "actor_id",
+        "parentTable": "actor",
+        "constraintName": "fk_film_actor_actor",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "actor"
+    ]
+  },
+  "actor_info": {
+    "info": {
+      "name": "actor_info",
+      "columns": [
+        {
+          "name": "actor_id",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "film_info",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "actor_info"
+    ]
+  },
+  "address": {
+    "info": {
+      "name": "address",
+      "columns": [
+        {
+          "name": "address_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "address",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "address2",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "district",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "city_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "postal_code",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "phone",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "location",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "address_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "address",
+        "childColumn": "city_id",
+        "parentTable": "city",
+        "constraintName": "fk_address_city",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "customer",
+        "childColumn": "address_id",
+        "parentTable": "address",
+        "constraintName": "fk_customer_address",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "staff",
+        "childColumn": "address_id",
+        "parentTable": "address",
+        "constraintName": "fk_staff_address",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "store",
+        "childColumn": "address_id",
+        "parentTable": "address",
+        "constraintName": "fk_store_address",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "address"
+    ]
+  },
+  "category": {
+    "info": {
+      "name": "category",
+      "columns": [
+        {
+          "name": "category_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "category_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "film_category",
+        "childColumn": "category_id",
+        "parentTable": "category",
+        "constraintName": "fk_film_category_category",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "category"
+    ]
+  },
+  "city": {
+    "info": {
+      "name": "city",
+      "columns": [
+        {
+          "name": "city_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "city",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "country_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "city_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "city",
+        "childColumn": "country_id",
+        "parentTable": "country",
+        "constraintName": "fk_city_country",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "address",
+        "childColumn": "city_id",
+        "parentTable": "city",
+        "constraintName": "fk_address_city",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "city"
+    ]
+  },
+  "country": {
+    "info": {
+      "name": "country",
+      "columns": [
+        {
+          "name": "country_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "country",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "country_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "city",
+        "childColumn": "country_id",
+        "parentTable": "country",
+        "constraintName": "fk_city_country",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "country"
+    ]
+  },
+  "customer": {
+    "info": {
+      "name": "customer",
+      "columns": [
+        {
+          "name": "customer_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "store_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "first_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "email",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "address_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "active",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "create_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "customer_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "customer",
+        "childColumn": "address_id",
+        "parentTable": "address",
+        "constraintName": "fk_customer_address",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "customer",
+        "childColumn": "store_id",
+        "parentTable": "store",
+        "constraintName": "fk_customer_store",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "payment",
+        "childColumn": "customer_id",
+        "parentTable": "customer",
+        "constraintName": "fk_payment_customer",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "rental",
+        "childColumn": "customer_id",
+        "parentTable": "customer",
+        "constraintName": "fk_rental_customer",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "customer"
+    ]
+  },
+  "customer_list": {
+    "info": {
+      "name": "customer_list",
+      "columns": [
+        {
+          "name": "ID",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "zip code",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "phone",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "country",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "notes",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "SID",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "customer_list"
+    ]
+  },
+  "film": {
+    "info": {
+      "name": "film",
+      "columns": [
+        {
+          "name": "film_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "title",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "release_year",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "language_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "original_language_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "rental_duration",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "rental_rate",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "length",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "replacement_cost",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "rating",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "special_features",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "film_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "film",
+        "childColumn": "language_id",
+        "parentTable": "language",
+        "constraintName": "fk_film_language",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "film",
+        "childColumn": "original_language_id",
+        "parentTable": "language",
+        "constraintName": "fk_film_language_original",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "film_actor",
+        "childColumn": "film_id",
+        "parentTable": "film",
+        "constraintName": "fk_film_actor_film",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "film_category",
+        "childColumn": "film_id",
+        "parentTable": "film",
+        "constraintName": "fk_film_category_film",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "inventory",
+        "childColumn": "film_id",
+        "parentTable": "film",
+        "constraintName": "fk_inventory_film",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "film"
+    ]
+  },
+  "film_actor": {
+    "info": {
+      "name": "film_actor",
+      "columns": [
+        {
+          "name": "actor_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "film_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "actor_id",
+        "film_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "film_actor",
+        "childColumn": "actor_id",
+        "parentTable": "actor",
+        "constraintName": "fk_film_actor_actor",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "film_actor",
+        "childColumn": "film_id",
+        "parentTable": "film",
+        "constraintName": "fk_film_actor_film",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "film_actor"
+    ]
+  },
+  "film_category": {
+    "info": {
+      "name": "film_category",
+      "columns": [
+        {
+          "name": "film_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "category_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "film_id",
+        "category_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": true,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "film_category",
+        "childColumn": "category_id",
+        "parentTable": "category",
+        "constraintName": "fk_film_category_category",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "film_category",
+        "childColumn": "film_id",
+        "parentTable": "film",
+        "constraintName": "fk_film_category_film",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "film_category"
+    ]
+  },
+  "film_list": {
+    "info": {
+      "name": "film_list",
+      "columns": [
+        {
+          "name": "FID",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "title",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "category",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "price",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "length",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "rating",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "actors",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "film_list"
+    ]
+  },
+  "film_text": {
+    "info": {
+      "name": "film_text",
+      "columns": [
+        {
+          "name": "film_id",
+          "columnKey": "PRI",
+          "extra": ""
+        },
+        {
+          "name": "title",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [
+        "film_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "film_text"
+    ]
+  },
+  "inventory": {
+    "info": {
+      "name": "inventory",
+      "columns": [
+        {
+          "name": "inventory_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "film_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "store_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "inventory_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "inventory",
+        "childColumn": "film_id",
+        "parentTable": "film",
+        "constraintName": "fk_inventory_film",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "inventory",
+        "childColumn": "store_id",
+        "parentTable": "store",
+        "constraintName": "fk_inventory_store",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "rental",
+        "childColumn": "inventory_id",
+        "parentTable": "inventory",
+        "constraintName": "fk_rental_inventory",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "inventory"
+    ]
+  },
+  "language": {
+    "info": {
+      "name": "language",
+      "columns": [
+        {
+          "name": "language_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "language_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [],
+    "in": [
+      {
+        "childTable": "film",
+        "childColumn": "language_id",
+        "parentTable": "language",
+        "constraintName": "fk_film_language",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "film",
+        "childColumn": "original_language_id",
+        "parentTable": "language",
+        "constraintName": "fk_film_language_original",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "language"
+    ]
+  },
+  "nicer_but_slower_film_list": {
+    "info": {
+      "name": "nicer_but_slower_film_list",
+      "columns": [
+        {
+          "name": "FID",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "title",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "description",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "category",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "price",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "length",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "rating",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "actors",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "nicer_but_slower_film_list"
+    ]
+  },
+  "payment": {
+    "info": {
+      "name": "payment",
+      "columns": [
+        {
+          "name": "payment_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "customer_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "staff_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "rental_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "amount",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "payment_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "payment_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "payment",
+        "childColumn": "customer_id",
+        "parentTable": "customer",
+        "constraintName": "fk_payment_customer",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "payment",
+        "childColumn": "rental_id",
+        "parentTable": "rental",
+        "constraintName": "fk_payment_rental",
+        "deleteRule": "SET NULL"
+      },
+      {
+        "childTable": "payment",
+        "childColumn": "staff_id",
+        "parentTable": "staff",
+        "constraintName": "fk_payment_staff",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [],
+    "component": [
+      "payment"
+    ]
+  },
+  "rental": {
+    "info": {
+      "name": "rental",
+      "columns": [
+        {
+          "name": "rental_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "rental_date",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "inventory_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "customer_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "return_date",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "staff_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "rental_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "rental",
+        "childColumn": "customer_id",
+        "parentTable": "customer",
+        "constraintName": "fk_rental_customer",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "rental",
+        "childColumn": "inventory_id",
+        "parentTable": "inventory",
+        "constraintName": "fk_rental_inventory",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "rental",
+        "childColumn": "staff_id",
+        "parentTable": "staff",
+        "constraintName": "fk_rental_staff",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "payment",
+        "childColumn": "rental_id",
+        "parentTable": "rental",
+        "constraintName": "fk_payment_rental",
+        "deleteRule": "SET NULL"
+      }
+    ],
+    "component": [
+      "rental"
+    ]
+  },
+  "sales_by_film_category": {
+    "info": {
+      "name": "sales_by_film_category",
+      "columns": [
+        {
+          "name": "category",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "total_sales",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "sales_by_film_category"
+    ]
+  },
+  "sales_by_store": {
+    "info": {
+      "name": "sales_by_store",
+      "columns": [
+        {
+          "name": "store",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "manager",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "total_sales",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "sales_by_store"
+    ]
+  },
+  "staff": {
+    "info": {
+      "name": "staff",
+      "columns": [
+        {
+          "name": "staff_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "first_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "address_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "picture",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "email",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "store_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "active",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "username",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "password",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "staff_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "staff",
+        "childColumn": "address_id",
+        "parentTable": "address",
+        "constraintName": "fk_staff_address",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "staff",
+        "childColumn": "store_id",
+        "parentTable": "store",
+        "constraintName": "fk_staff_store",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "payment",
+        "childColumn": "staff_id",
+        "parentTable": "staff",
+        "constraintName": "fk_payment_staff",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "rental",
+        "childColumn": "staff_id",
+        "parentTable": "staff",
+        "constraintName": "fk_rental_staff",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "store",
+        "childColumn": "manager_staff_id",
+        "parentTable": "staff",
+        "constraintName": "fk_store_staff",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "staff",
+      "store"
+    ]
+  },
+  "staff_list": {
+    "info": {
+      "name": "staff_list",
+      "columns": [
+        {
+          "name": "ID",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "name",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "address",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "zip code",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "phone",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "city",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "country",
+          "columnKey": "",
+          "extra": ""
+        },
+        {
+          "name": "SID",
+          "columnKey": "",
+          "extra": ""
+        }
+      ],
+      "primaryKeys": [],
+      "hasPrimaryKey": false,
+      "compositePrimaryKey": false,
+      "isView": true
+    },
+    "out": [],
+    "in": [],
+    "component": [
+      "staff_list"
+    ]
+  },
+  "store": {
+    "info": {
+      "name": "store",
+      "columns": [
+        {
+          "name": "store_id",
+          "columnKey": "PRI",
+          "extra": "auto_increment"
+        },
+        {
+          "name": "manager_staff_id",
+          "columnKey": "UNI",
+          "extra": ""
+        },
+        {
+          "name": "address_id",
+          "columnKey": "MUL",
+          "extra": ""
+        },
+        {
+          "name": "last_update",
+          "columnKey": "",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+      ],
+      "primaryKeys": [
+        "store_id"
+      ],
+      "hasPrimaryKey": true,
+      "compositePrimaryKey": false,
+      "isView": false
+    },
+    "out": [
+      {
+        "childTable": "store",
+        "childColumn": "address_id",
+        "parentTable": "address",
+        "constraintName": "fk_store_address",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "store",
+        "childColumn": "manager_staff_id",
+        "parentTable": "staff",
+        "constraintName": "fk_store_staff",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "in": [
+      {
+        "childTable": "customer",
+        "childColumn": "store_id",
+        "parentTable": "store",
+        "constraintName": "fk_customer_store",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "inventory",
+        "childColumn": "store_id",
+        "parentTable": "store",
+        "constraintName": "fk_inventory_store",
+        "deleteRule": "RESTRICT"
+      },
+      {
+        "childTable": "staff",
+        "childColumn": "store_id",
+        "parentTable": "store",
+        "constraintName": "fk_staff_store",
+        "deleteRule": "RESTRICT"
+      }
+    ],
+    "component": [
+      "staff",
+      "store"
+    ]
+  }
+}

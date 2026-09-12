@@ -355,7 +355,7 @@ final class AiProjectContextGenerator
         }
 
         return [
-            'source' => 'database_schema',
+            'source' => 'database_schema_and_confirmed_roles',
             'businessTruth' => false,
             'rule' => 'Never invent a business operation from this structural map alone. Combine it with an explicit user/domain requirement and ask for confirmation before implementation.',
             'summary' => (array) ($analysis['summary'] ?? []),
@@ -378,6 +378,9 @@ final class AiProjectContextGenerator
         return [
             'classification' => (string) ($resource['classification'] ?? ''),
             'classificationLabel' => (string) ($resource['classificationLabel'] ?? ''),
+            'classificationSource' => (string) ($resource['classificationSource'] ?? 'automatic'),
+            'automaticProposal' => (array) ($resource['automatic'] ?? []),
+            'alternatives' => (array) ($resource['alternatives'] ?? []),
             'confidence' => (string) ($resource['confidence'] ?? 'low'),
             'structuralRootCandidate' => (bool) ($resource['rootCandidate'] ?? false),
             'rootScore' => (int) ($resource['rootScore'] ?? 0),

@@ -1,3 +1,12 @@
+## 2.9.5 — 2026-09-12
+
+- Improves Domain Analyzer handling of cycles, composite foreign keys, temporal naming and validity periods.
+- Distinguishes attributed detail relations from simple pivots and recognizes single-parent event evidence.
+- Excludes explicit geographic state/province fields from lifecycle hints.
+- Adds persistent database-scoped role confirmation, automatic provenance, close alternatives and reset.
+- Uses confirmed roles consistently in graph, root estimates, development guidance and AI context.
+- Adds four schema fixtures, confirmation tests and documented remaining ambiguities.
+
 ## 2.9.4 — 2026-09-08
 
 - Adds `mycrud:update --check` / `--download` for stable release source archives without installation.
