@@ -1,3 +1,8 @@
+## 2.9.6 — 2026-09-12
+
+- Adds managed `mycrud:update --install` with dry-run, official baseline comparison, conflict detection, retained backups and rollback.
+- Provides standalone recovery when Spark cannot start; protects application configuration and rejects unsupported runtime/dependency changes.
+
 ## 2.9.5 — 2026-09-12
 
 - Improves Domain Analyzer handling of cycles, composite foreign keys, temporal naming and validity periods.

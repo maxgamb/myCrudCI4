@@ -210,7 +210,7 @@ $releaseBadge = $releaseStatus === 'STABLE'
 
                         <div class="docs-nav-title">CLI and tests</div>
                         <a class="nav-link" href="#cli">Spark commands</a>
-                        <a class="nav-link" href="#release-downloads">Release downloads</a>
+                        <a class="nav-link" href="#release-downloads">Release installation and recovery</a>
                         <a class="nav-link" href="#tests">Test</a>
                         <a class="nav-link" href="#diagnostics">Diagnostics</a>
 
@@ -1210,12 +1210,27 @@ afterDelete()</code></pre>
                 </div>
             </section>
             <section id="release-downloads" class="card shadow-sm mb-4 docs-section">
-                <div class="card-header"><h2 class="h5 mb-0">Check and download releases</h2></div>
+                <div class="card-header"><h2 class="h5 mb-0">Check, download and install releases</h2></div>
                 <div class="card-body">
                     <pre class="docs-code"><code>php spark mycrud:update --check
-php spark mycrud:update --download</code></pre>
+php spark mycrud:update --download
+php spark mycrud:update --install --dry-run
+php spark mycrud:update --install
+php spark mycrud:update --rollback BACKUP_ID</code></pre>
                     <p>The default action checks the latest published stable release from maxgamb/myCrudCI4 and prints the installed version and release notes URL. Development versions ahead of stable are identified.</p>
                     <p>Download writes the validated source ZIP to <code>writable/updates/</code>. Dependencies are not bundled. Existing archives are not overwritten, and no application files are extracted, installed or changed.</p>
+                    <p><code>--install --dry-run</code> previews managed generator changes using fresh official baseline and target archives. <code>--install</code> applies them only if there are no local conflicts. Put the application into maintenance first; the command does not enable maintenance automatically.</p>
+                    <p>Application configuration, generated CRUDs, manual role confirmations, extensions and data are preserved. Changes to dependencies or runtime files outside the managed generator paths require manual installation. No migrations or Composer commands are run.</p>
+                    <p>A backup ID is saved in <code>writable/updates/installer/</code>. Restore with <code>--rollback BACKUP_ID</code>; if Spark cannot start, use <code>php writable/updates/installer/recover.php BACKUP_ID</code>. Rollback protects later edits. Restart PHP workers/OPcache and verify the application before ending maintenance.</p>
+                    <h3 class="h6">First upgrade from 2.9.4 or 2.9.5</h3>
+                    <ol>
+                        <li>Back up the application directory and put the application into maintenance.</li>
+                        <li>Download the official 2.9.6 source and extract it into a separate temporary directory.</li>
+                        <li>Copy only <code>app/Commands/MyCrudUpdate.php</code> and <code>app/Libraries/MyCrud/Updates/ReleaseInstaller.php</code> into the matching application paths. Keep the installed version constant unchanged.</li>
+                        <li>Run <code>php spark mycrud:update --install --dry-run</code>. Resolve reported conflicts manually; there is no force-overwrite option.</li>
+                        <li>Run <code>php spark mycrud:update --install</code>, record the backup ID, then run <code>--check</code> in a new process and verify the application.</li>
+                    </ol>
+                    <p>The installer backup starts after the two initial copies. To undo those copies too, use the full backup taken before setup. The repository includes <code>docs/UPGRADING.md</code> with the complete procedure.</p>
                     <p class="mb-0">Requires PHP cURL and ZIP for download validation. Network, GitHub rate-limit, missing release and write errors are reported. Handled download failures remove temporary files. The displayed SHA-256 is a local checksum, not a release signature.</p>
                 </div>
             </section>
@@ -1255,6 +1270,9 @@ php spark mycrud:update --download</code></pre>
                             'Release downloads' => [
                                 ['mycrud:update --check', 'Compare installed version with the latest stable GitHub release'],
                                 ['mycrud:update --download', 'Download the release source ZIP to writable/updates; no installation'],
+                                ['mycrud:update --install --dry-run', 'Preview managed generator updates and conflicts'],
+                                ['mycrud:update --install', 'Install managed changes with backup; abort on conflicts'],
+                                ['mycrud:update --rollback BACKUP_ID', 'Restore managed files without overwriting later edits'],
                             ],
                             'MCP' => [
                                 ['mycrud:mcp-doctor [table]', 'Checks manifest, SDK, and tools'],

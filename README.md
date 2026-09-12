@@ -1,7 +1,7 @@
 # myCrudCI4
 
-> **Version:** `2.9.5`
-> **Stable tag:** `v2.9.5`
+> **Version:** `2.9.6`
+> **Stable tag:** `v2.9.6`
 > GitHub Releases publication is separate from the Git tag; `mycrud:update` reads published releases.
 
 myCrudCI4 is a **database-driven application scaffolding system for CodeIgniter 4**.
@@ -280,7 +280,7 @@ The release regression matrix protects this distinction.
 ## 1. Clone the stable release
 
 ```bash
-git clone --branch v2.9.5 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.6 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 cd myCrudCI4
 ```
 
@@ -684,19 +684,18 @@ Resources should expose only operations supported by their actual schema and con
 
 ---
 
-# What is new in 2.9.5
+# What is new in 2.9.6
 
-Version 2.9.5 improves structural domain analysis and adds persistent user-confirmed roles:
+Version 2.9.6 adds managed generator installation to `mycrud:update`:
 
-- cycle-aware sparse-resource classification and constraint-based composite FK counts;
-- camelCase/PascalCase temporal fields, paired validity bounds and geographic-state filtering;
-- attributed relations distinguished from simple pivots, and single-parent event evidence;
-- database-scoped manual role confirmation with automatic provenance, close alternatives and reset;
-- effective roles shared by the graph, root estimates, development guidance and AI context;
-- regression fixtures for Sakila, ClassicModels, synthetic dbdeployer and Northwind.
+- `--install --dry-run` previews changes and local conflicts;
+- `--install` compares official baseline/target archives and updates managed files;
+- retained backups, `--rollback BACKUP_ID` and standalone recovery protect interrupted updates;
+- local edits, application configuration, generated CRUDs and custom code are preserved;
+- unsupported dependency/runtime changes stop installation for manual review.
 
-Classifications remain structural hypotheses. See [validation notes](docs/domain-analyzer-validation.md)
-for known ambiguities; confidence describes the automatic proposal even after confirmation.
+The Domain Analyzer improvements and persistent role confirmations from 2.9.5 remain available.
+See [upgrade instructions](docs/UPGRADING.md), including the initial setup required for 2.9.4/2.9.5.
 
 The existing capabilities remain available:
 
@@ -813,24 +812,34 @@ Application-facing labels and validation messages remain localizable through Cod
 Stable release:
 
 ```text
-myCrudCI4 2.9.5
-tag: v2.9.5
+myCrudCI4 2.9.6
+tag: v2.9.6
 ```
 
 Clone the stable tag:
 
 ```bash
-git clone --branch v2.9.5 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.6 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 ```
 
 Stable releases are intended to remain frozen. New development should start from a new development version rather than rewriting an already published release tag.
 
-## Check or download the latest stable release
+## Check, download or install the latest stable release
 
 ```bash
 php spark mycrud:update --check
 php spark mycrud:update --download
 ```
 
-Downloads source only to `writable/updates/`; does not install or overwrite the
+`--download` saves source only to `writable/updates/`; it does not install or overwrite the
 application. See [CLI reference](docs/CLI.md#release-downloads) for requirements and limits.
+
+### Managed generator installation
+
+The new updater adds `php spark mycrud:update --install --dry-run`, `--install`
+and `--rollback BACKUP_ID`. It compares official baseline/target archives,
+blocks local conflicts and unsupported dependency/runtime changes, and backs up
+managed files before writing. Put the application into maintenance before applying;
+application configuration and generated/custom code remain outside the managed set.
+See [installation and bootstrap instructions](docs/CLI.md#managed-installation-and-rollback).
+The already published 2.9.5 command only supports check/download.
