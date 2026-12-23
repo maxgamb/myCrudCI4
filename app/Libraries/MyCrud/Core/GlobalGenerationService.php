@@ -29,7 +29,8 @@ final class GlobalGenerationService
         array $tables,
         string $architecture,
         bool $force,
-        bool $dryRun
+        bool $dryRun,
+        ?array $exportOptions = null
     ): array {
         $startedAt = microtime(true);
         $architecture = strtolower(trim($architecture));
@@ -82,6 +83,13 @@ final class GlobalGenerationService
                 // La scelta dell'architettura nella schermata Quick è esplicita e
                 // therefore it overrides any value saved previously.
                 $config['architecture'] = $architecture;
+                // Explicit Quick export choices apply to all selected resources.
+                // Other callers preserve the saved per-resource choices.
+                if ($exportOptions !== null) {
+                    foreach (['csvExport', 'wordExport'] as $feature) {
+                        $config['features'][$feature] = !empty($exportOptions[$feature]);
+                    }
+                }
                 $config['features'] = $this->featuresForArchitecture($architecture, $config);
 
                 $configPath = null;
@@ -346,11 +354,11 @@ final class GlobalGenerationService
         $features['service'] = in_array($architecture, ['standard', 'full'], true);
         $features['api'] = $architecture === 'full';
         $features['ajaxList'] = true;
-        $features['csvExport'] = true;
-        $features['wordExport'] = true;
+        $features['csvExport'] = !empty($features['csvExport']);
+        $features['wordExport'] = !empty($features['wordExport']);
         $features['datatable'] = false;
         $features['relations'] = array_key_exists('relations', $features) ? !empty($features['relations']) : true;
-        $features['exportButtons'] = true;
+        $features['exportButtons'] = $features['csvExport'] || $features['wordExport'];
 
         if (empty($config['softDelete']['available'])) {
             $features['softDeletes'] = false;

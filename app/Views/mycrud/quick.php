@@ -25,9 +25,22 @@
                 <div class="card shadow-sm mb-4">
                     <div class="card-header"><strong>Generator</strong></div>
                     <div class="card-body">
+                <fieldset class="mt-3 mb-3">
+                    <legend class="float-none w-auto fs-6 fw-semibold">Optional exports</legend>
+                    <?php foreach (['csvExport' => 'Excel (CSV)', 'wordExport' => 'Word (HTML)'] as $exportFeature => $exportLabel): ?>
+                        <input type="hidden" name="features[<?= esc($exportFeature) ?>]" value="0">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="features[<?= esc($exportFeature) ?>]" value="1" id="export_<?= esc($exportFeature) ?>" <?= !empty(old('features.' . $exportFeature, 0)) ? 'checked' : '' ?>>
+                            <label class="form-check-label" for="export_<?= esc($exportFeature) ?>"><?= esc($exportLabel) ?></label>
+                        </div>
+                    <?php endforeach; ?>
+                    <div class="form-text">Exports are disabled by default. Enable only the formats you need.</div>
+                    <div class="form-text">These choices replace the export settings for every selected table.</div>
+                </fieldset>
+
                         <?php $selectedArchitecture = (string) old('architecture', config('MyCrud')->defaultArchitecture); ?>
                         <?php foreach ([
-                            'basic' => 'CRUD + validazione + Bootstrap AJAX + Pager + CSV + Word',
+                            'basic' => 'CRUD + validazione + Bootstrap AJAX + Pager + optional exports',
                             'standard' => 'Basic + Entity + Service',
                             'full' => 'Standard + API REST + Resource + OpenAPI',
                         ] as $value => $label): ?>

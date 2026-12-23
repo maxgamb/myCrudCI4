@@ -337,7 +337,7 @@ final class CrudConfigRepository
             ];
         }
 
-        foreach (['relations', 'softDeletes', 'timestamps'] as $feature) {
+        foreach (['relations', 'softDeletes', 'timestamps', 'csvExport', 'wordExport'] as $feature) {
             if (array_key_exists($feature, (array) ($config['features'] ?? []))) {
                 $persistent['features'][$feature] = !empty($config['features'][$feature]);
             }

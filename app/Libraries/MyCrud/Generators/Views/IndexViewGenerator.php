@@ -94,6 +94,22 @@ PHP;
             }
         }
 
+        $exportButtons = '';
+        if (!empty($config['features']['csvExport'])) {
+            $exportButtons .= <<<PHP
+            <a id="exportCsvButton" href="<?= site_url('{$table}/export-csv') . \$navigationQuery ?>" class="btn btn-outline-success" title="Esporta i risultati filtrati in CSV">
+                <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i> CSV
+            </a>
+PHP;
+        }
+        if (!empty($config['features']['wordExport'])) {
+            $exportButtons .= <<<PHP
+            <a id="exportWordButton" href="<?= site_url('{$table}/export-word') . \$navigationQuery ?>" class="btn btn-outline-primary" title="Esporta i risultati filtrati in Word">
+                <i class="bi bi-file-earmark-word me-1" aria-hidden="true"></i> Word
+            </a>
+PHP;
+        }
+
         $createButton = $createAllowed ? <<<PHP
             <a id="createRecordButton" data-base-url="<?= site_url('{$table}/create') ?>" href="<?= site_url('{$table}/create') . (\$navigationQuery ?? '') ?>" class="btn btn-primary" title="New record">
                 <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> New
@@ -110,6 +126,7 @@ PHP : '';
                 'table' => $table,
                 'primary_key' => $primaryKey,
                 'create_button' => $createButton,
+                'export_buttons' => $exportButtons,
                 'trash_button' => $trashButton,
                 'filters_summary' => $filtersSummary,
                 'navigation_context_fields_json' => json_encode(array_values(array_unique($navigationContextFields)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]',

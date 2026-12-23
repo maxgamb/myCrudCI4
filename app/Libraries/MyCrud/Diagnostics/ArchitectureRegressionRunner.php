@@ -578,8 +578,8 @@ final class ArchitectureRegressionRunner
             );
         }
 
-        $toolbarOk = str_contains($indexContent, 'bi-filetype-csv')
-            && str_contains($indexContent, 'bi-file-earmark-word');
+        $toolbarOk = str_contains($indexContent, 'bi-filetype-csv') === !empty($config['features']['csvExport'])
+            && str_contains($indexContent, 'bi-file-earmark-word') === !empty($config['features']['wordExport']);
         if (!empty($config['features']['createAllowed'])) {
             $toolbarOk = $toolbarOk && str_contains($indexContent, 'bi-plus-circle');
         }

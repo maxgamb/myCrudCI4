@@ -9,17 +9,9 @@ use App\Libraries\MyCrud\Schema\DbSchema;
 /**
  * Prepares and validates Menu Builder configuration.
  *
- * The generator does NOT try to decide automatically
- * come organizzare il menu. Foreign key e nomi DB descrivono lo schema
- * tecnico, non necessariamente la navigazione dell'applicazione.
- *
- * Lo schema viene quindi usato soltanto per:
- * - elencare i CRUD/tabelle disponibili;
- * - show SQL relations as informational suggestions;
- * - proporre label e icone iniziali non vincolanti.
- *
- * Gruppi, sottogruppi, ordine e assegnazioni sono decisioni esplicite dello
- * sviluppatore nel Menu Builder.
+ * Base items remain unassigned. DomainMenuSuggester can propose an optional
+ * structural draft on request; groups, labels and final assignments remain
+ * developer choices in the Menu Builder.
  */
 final class MenuBuilderService
 {

@@ -61,7 +61,8 @@ final class AutoCrudController extends BaseController
                 $selectedTables,
                 $architecture,
                 $force,
-                $dryRun
+                $dryRun,
+                (array) $this->request->getPost('features')
             );
 
             $reportFile = $this->saveReport($report);

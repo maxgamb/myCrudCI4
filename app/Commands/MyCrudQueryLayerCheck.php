@@ -32,8 +32,14 @@ final class MyCrudQueryLayerCheck extends BaseCommand
 
         try {
             $config = (new ConfigBuilder())->buildFromTable($table);
-            (new CrudGeneratorService())->generate($config, true);
-            $this->inspectGeneratedFiles($config);
+            $config['architecture'] = 'full';
+            foreach ([[false, false], [true, false], [false, true], [true, true]] as [$csv, $word]) {
+                $config['features']['csvExport'] = $csv;
+                $config['features']['wordExport'] = $word;
+                $config['features']['exportButtons'] = $csv || $word;
+                (new CrudGeneratorService())->generate($config, true);
+                $this->inspectGeneratedFiles($config);
+            }
         } catch (RuntimeException $e) {
             CLI::error('Verifica fallita: ' . $e->getMessage());
             return EXIT_ERROR;
@@ -79,10 +85,18 @@ final class MyCrudQueryLayerCheck extends BaseCommand
         }
         $this->assertContains($modelCode, 'function getListPage(', 'getListPage() mancante nel Model.');
         $this->assertContains($modelCode, 'function getExportRows(', 'getExportRows() mancante nel Model.');
-        $this->assertContains($controllerCode, 'function exportCsv(', 'exportCsv() mancante nel Controller.');
-        $this->assertContains($controllerCode, 'function exportWord(', 'exportWord() mancante nel Controller.');
-        $this->assertContains($routeCode, "get('export-csv'", 'Rotta CSV mancante.');
-        $this->assertContains($routeCode, "get('export-word'", 'Rotta Word mancante.');
+        foreach (['Csv' => 'csv', 'Word' => 'word'] as $suffix => $format) {
+            $enabled = !empty($config['features'][$format . 'Export']);
+            foreach ([
+                [$controllerCode, 'function export' . $suffix . '('],
+                [$routeCode, "get('export-" . $format . "'"],
+                [$indexCode, 'id="export' . $suffix . 'Button"'],
+            ] as [$code, $needle]) {
+                if (str_contains($code, $needle) !== $enabled) {
+                    throw new RuntimeException('Export ' . $format . ' non coerente con la configurazione: ' . $needle);
+                }
+            }
+        }
         $this->assertContains($indexCode, 'X-Requested-With', 'Caricamento AJAX mancante nella view.');
         $this->assertNotContains($routeCode, "post('datatable'", 'È ancora presente la rotta DataTables.');
         $this->assertNotContains($modelCode, 'function datatable(', 'È ancora presente datatable() nel Model.');

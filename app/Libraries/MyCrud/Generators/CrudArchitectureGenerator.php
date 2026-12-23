@@ -101,10 +101,10 @@ final class CrudArchitectureGenerator
         $features['service']       = in_array($architecture, ['standard', 'full'], true);
         $features['api']           = $architecture === 'full';
         $features['ajaxList']      = true;
-        $features['csvExport']     = true;
-        $features['wordExport']    = true;
+        $features['csvExport']     = !empty($features['csvExport']);
+        $features['wordExport']    = !empty($features['wordExport']);
         $features['datatable']     = false;
-        $features['exportButtons'] = true;
+        $features['exportButtons'] = $features['csvExport'] || $features['wordExport'];
         $features['relations']     = array_key_exists('relations', $features)
             ? !empty($features['relations'])
             : true;

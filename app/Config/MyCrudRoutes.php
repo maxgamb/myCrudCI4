@@ -35,6 +35,7 @@ $routes->group('mycrud', ['namespace' => 'App\Controllers\MyCrud'], static funct
     $routes->get('tools/routes', 'ToolsController::routes');
     $routes->get('tools/fields', 'ToolsController::fields');
     $routes->get('tools/menu', 'ToolsController::menu');
+    $routes->get('tools/menu/suggest', 'ToolsController::suggestMenu');
     $routes->post('tools/menu/save', 'ToolsController::saveMenu');
     $routes->post('tools/menu/generate', 'ToolsController::generateMenu');
     $routes->get('tools/domain', 'ToolsController::domain');

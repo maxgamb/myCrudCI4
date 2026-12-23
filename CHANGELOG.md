@@ -1,3 +1,13 @@
+## 2.9.7 — 2026-12-23
+
+- Makes Excel-compatible CSV and Word-compatible HTML exports optional and disabled by default in Quick and Builder; persists explicit choices and aligns generated buttons, routes and public methods.
+- Keeps AJAX list refresh working when export buttons are absent.
+- Adds an on-demand Menu Builder proposal based on Domain Analyzer roles and confirmed classifications, preserving existing assignments and leaving ambiguous resources for review.
+- Keeps menu proposals as drafts until explicit Save/Generate and warns before leaving unsaved changes.
+- Distinguishes skipped Dashboard validation from passed checks in the release readiness summary.
+- Adds regression coverage for optional exports and domain-based menu suggestions.
+- Aligns toolbar and Query Layer diagnostics with optional exports; checks all four CSV/Word combinations.
+
 ## 2.9.6 — 2026-09-12
 
 - Adds managed `mycrud:update --install` with dry-run, official baseline comparison, conflict detection, retained backups and rollback.

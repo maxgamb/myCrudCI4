@@ -528,7 +528,7 @@ ksort($childTables);
                         'basic' => [
                             'title' => 'Basic',
                             'icon' => 'bi-box',
-                            'description' => !empty($config['isView']) ? 'Read-only access: Model, Controller, Views, CI4 Pager, filters, and export.' : 'CRUD, validation, Bootstrap AJAX, CI4 Pager, indexed filters, CSV and Word HTML.',
+                            'description' => !empty($config['isView']) ? 'Read-only access: Model, Controller, Views, CI4 Pager, filters, and export.' : 'CRUD, validation, Bootstrap AJAX, CI4 Pager, indexed filters, optional Excel (CSV) and Word HTML exports.',
                         ],
                         'standard' => [
                             'title' => 'Standard',
@@ -606,14 +606,26 @@ ksort($childTables);
 
                 <?php endif; ?>
 
+                <fieldset class="mt-3 mb-3">
+                    <legend class="float-none w-auto fs-6 fw-semibold">Optional exports</legend>
+                    <?php foreach (['csvExport' => 'Excel (CSV)', 'wordExport' => 'Word (HTML)'] as $exportFeature => $exportLabel): ?>
+                        <input type="hidden" name="features[<?= esc($exportFeature) ?>]" value="0">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="features[<?= esc($exportFeature) ?>]" value="1" id="export_<?= esc($exportFeature) ?>" <?= !empty($config['features'][$exportFeature]) ? 'checked' : '' ?>>
+                            <label class="form-check-label" for="export_<?= esc($exportFeature) ?>"><?= esc($exportLabel) ?></label>
+                        </div>
+                    <?php endforeach; ?>
+                    <div class="form-text">Exports are disabled by default. Enable only the formats you need.</div>
+                </fieldset>
+
                 <div class="alert alert-info mt-3">
                     <i class="bi bi-info-circle"></i>
                     <?php if (!empty($config['isView'])): ?>
                         The VIEW uses the same list engine: Bootstrap AJAX, CI4 Pager, configurable server-side filters,
-                        CSV and Word HTML. Full adds GET API, Resource, and read-only OpenAPI.
+                        optional Excel (CSV) and Word HTML exports. Full adds GET API, Resource, and read-only OpenAPI.
                     <?php else: ?>
                         The list engine is shared: Bootstrap AJAX, CI4 Pager, indexed server-side filters,
-                        CSV and Word HTML. The differences concern the Entity, Service, and API layers.
+                        optional Excel (CSV) and Word HTML exports. The differences concern the Entity, Service, and API layers.
                     <?php endif; ?>
                 </div>
 

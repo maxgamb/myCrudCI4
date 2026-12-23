@@ -36,13 +36,7 @@ $navigationQuery = $navigationParams === [] ? '' : '?' . http_build_query($navig
             <small class="text-muted">Elenco</small>
         </div>
         <div class="d-flex flex-wrap gap-2">
-{{CREATE_BUTTON}}            <a id="exportCsvButton" href="<?= site_url('{{TABLE}}/export-csv') . $navigationQuery ?>" class="btn btn-outline-success" title="Esporta i risultati filtrati in CSV">
-                <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i> CSV
-            </a>
-            <a id="exportWordButton" href="<?= site_url('{{TABLE}}/export-word') . $navigationQuery ?>" class="btn btn-outline-primary" title="Esporta i risultati filtrati in Word">
-                <i class="bi bi-file-earmark-word me-1" aria-hidden="true"></i> Word
-            </a>
-{{TRASH_BUTTON}}        </div>
+{{CREATE_BUTTON}}{{EXPORT_BUTTONS}}{{TRASH_BUTTON}}        </div>
     </div>
 
     <?php
@@ -101,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cascadeTrailParam = '_trail';
     let activeRequest = null;
 
-    if (!form || !container || !exportCsvButton || !exportWordButton) {
+    if (!form || !container) {
         return;
     }
 
@@ -163,8 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const wordUrl = new URL("<?= site_url('{{TABLE}}/export-word') ?>", window.location.origin);
         csvUrl.search = params;
         wordUrl.search = params;
-        exportCsvButton.href = csvUrl.toString();
-        exportWordButton.href = wordUrl.toString();
+        if (exportCsvButton) exportCsvButton.href = csvUrl.toString();
+        if (exportWordButton) exportWordButton.href = wordUrl.toString();
     };
 
     const loadTable = async (url, updateHistory = true) => {

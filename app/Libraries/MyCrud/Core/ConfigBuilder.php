@@ -716,7 +716,7 @@ class ConfigBuilder
             !empty($merged['softDelete']['available'])
         );
 
-        foreach (['relations', 'timestamps', 'softDeletes'] as $feature) {
+        foreach (['relations', 'timestamps', 'softDeletes', 'csvExport', 'wordExport'] as $feature) {
             if (array_key_exists($feature, (array) ($merged['features'] ?? []))) {
                 $baseFeatures[$feature] = !empty($merged['features'][$feature]);
             }
@@ -735,6 +735,7 @@ class ConfigBuilder
         }
 
         $merged['architecture'] = $architecture;
+        $baseFeatures['exportButtons'] = $baseFeatures['csvExport'] || $baseFeatures['wordExport'];
         $merged['features'] = $baseFeatures;
 
         $final = $this->finalize($merged);
@@ -1331,13 +1332,13 @@ class ConfigBuilder
             'service'       => in_array($architecture, ['standard', 'full'], true),
             'api'           => $architecture === 'full',
             'ajaxList'      => true,
-            'csvExport'     => true,
-            'wordExport'    => true,
+            'csvExport'     => false,
+            'wordExport'    => false,
             'datatable'     => false,
             'relations'     => true,
             'softDeletes'   => $softAvailable,
             'timestamps'    => true,
-            'exportButtons' => true,
+            'exportButtons' => false,
         ];
     }
 
@@ -1351,7 +1352,7 @@ class ConfigBuilder
 
         // Queste feature restano configurabili; Entity, Service e API dipendono
         // esclusivamente dall'architettura selezionata.
-        foreach (['relations', 'softDeletes', 'timestamps'] as $name) {
+        foreach (['relations', 'softDeletes', 'timestamps', 'csvExport', 'wordExport'] as $name) {
             if (array_key_exists($name, $postedFeatures)) {
                 $features[$name] = !empty($postedFeatures[$name]);
             }
@@ -1361,6 +1362,7 @@ class ConfigBuilder
             $features['softDeletes'] = false;
         }
 
+        $features['exportButtons'] = $features['csvExport'] || $features['wordExport'];
         return $features;
     }
 

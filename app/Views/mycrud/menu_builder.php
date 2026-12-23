@@ -63,10 +63,33 @@ $savedMenuJson = json_encode(
         <div class="d-flex gap-2 align-items-start">
             <i class="bi bi-info-circle mt-1"></i>
             <div>
-                <strong>None aggregazione automatica.</strong>
-                Le <?= count($items) ?> tables are initially unassigned. Create groups that truly represent
-                l'applicazione e usa le <?= $relationCount ?> relations SQL solo per individuare velocemente tables correlate.
+                <strong>Start manually or request a domain-based draft.</strong>
+                The <?= count($items) ?> resources start unassigned unless a saved menu exists.
+                Use the <?= $relationCount ?> SQL relations and Domain Analyzer roles as a starting point,
+                then adapt groups and labels to your application.
             </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                <button type="button" class="btn btn-outline-primary" id="suggestDomainMenu">
+                    <i class="bi bi-diagram-3 me-1"></i>Suggest from Domain Analyzer
+                </button>
+                <a href="<?= site_url('mycrud/tools/domain') ?>" class="btn btn-link">Review domain roles</a>
+            </div>
+            <p class="small text-body-secondary mb-0">
+                Adds only unassigned resources. Existing groups, custom labels, routes and favorites are preserved.
+                Confirmed roles take precedence; structural roots are listed first.
+                Pivots, uncertain roles and ambiguous dependencies stay unassigned.
+                This creates an editable draft: save or generate it when ready. Menu links require published CRUD routes.
+            </p>
+            <div id="domainMenuStatus" class="small mt-2" role="status" aria-live="polite"></div>
+            <details id="domainMenuDetails" class="mt-2" hidden>
+                <summary>Assignment explanations</summary>
+                <ul id="domainMenuReasons" class="small mt-2 mb-0"></ul>
+            </details>
         </div>
     </div>
 
@@ -1153,6 +1176,72 @@ $savedMenuJson = json_encode(
         });
     }
 
+    // Suggestions modify only the current draft. Saving/generation remain explicit.
+    document.getElementById('suggestDomainMenu')?.addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const status = document.getElementById('domainMenuStatus');
+        const details = document.getElementById('domainMenuDetails');
+        const reasons = document.getElementById('domainMenuReasons');
+        button.disabled = true;
+        status.textContent = 'Analyzing domain roles and relations…';
+        details.hidden = true;
+        reasons.replaceChildren();
+        try {
+            const response = await fetch(<?= json_encode(site_url('mycrud/tools/menu/suggest'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, {
+                headers: {'Accept': 'application/json'},
+            });
+            if (!response.ok) throw new Error('Domain analysis could not be loaded. Review Domain Analyzer and retry.');
+            const proposal = await response.json();
+            if (!Array.isArray(proposal.assignments) || !Array.isArray(proposal.unassigned)) {
+                throw new Error('Invalid domain proposal. Reload the page and retry.');
+            }
+            let added = 0;
+            const explain = (table, message) => {
+                const row = document.createElement('li');
+                row.textContent = `${table}: ${message}`;
+                reasons.appendChild(row);
+            };
+            proposal.assignments.forEach((assignment) => {
+                const item = sourceZone.querySelector(`[data-menu-item][data-table="${CSS.escape(assignment.table)}"]`);
+                if (!item) return; // Already assigned or no longer available: preserve user choices.
+                const parent = assignment.parent
+                    ? structure.querySelector(`[data-menu-item][data-table="${CSS.escape(assignment.parent)}"]`)
+                    : null;
+                let zone = parent?.closest('[data-dropzone]');
+                if (!zone) {
+                    const group = groupCards().find(card =>
+                        card.querySelector('[data-group-label]').value.trim().toLowerCase() === assignment.group.toLowerCase()
+                    ) || addGroup(assignment.group, assignment.groupIcon);
+                    zone = group.querySelector(':scope > .card-body > [data-dropzone]');
+                    if (assignment.subgroup) {
+                        const subgroup = [...group.querySelectorAll('[data-subgroup-card]')].find(card =>
+                            card.querySelector('[data-subgroup-label]').value.trim().toLowerCase() === assignment.subgroup.toLowerCase()
+                        ) || addSubgroup(group, assignment.subgroup);
+                        zone = subgroup.querySelector('[data-dropzone]');
+                    }
+                }
+                zone.insertBefore(item, zone.querySelector(':scope > .menu-empty-hint'));
+                item.querySelector('[data-item-select]').checked = false;
+                explain(assignment.table, assignment.reason);
+                added++;
+            });
+            proposal.unassigned.forEach(item => {
+                if (sourceZone.querySelector(`[data-menu-item][data-table="${CSS.escape(item.table)}"]`)) {
+                    explain(item.table, item.reason);
+                }
+            });
+            syncStructure();
+            applySourceSearch();
+            const remaining = sourceZone.querySelectorAll('[data-menu-item]').length;
+            status.textContent = `${added} resources added to the draft; ${remaining} remain unassigned. Existing assignments preserved. Nothing saved or generated.`;
+            details.hidden = reasons.children.length === 0;
+        } catch (error) {
+            status.textContent = error.message || 'Unable to prepare the domain draft.';
+        } finally {
+            button.disabled = false;
+        }
+    });
+
     // ---------------------------------------------------------
     // Eventi pagina
     // ---------------------------------------------------------
@@ -1230,18 +1319,38 @@ $savedMenuJson = json_encode(
     document.getElementById('enableSearch')?.addEventListener('change', renderPreview);
     document.getElementById('showFavorites')?.addEventListener('change', renderPreview);
 
+    let submittingMenu = false;
+
     form?.addEventListener('submit', (event) => {
         syncPositionOnly();
         const assigned = structure.querySelectorAll('[data-menu-item]').length;
         if (!assigned) {
             event.preventDefault();
             window.alert('Il menu è vuoto. Assegna almeno una voce a un gruppo.');
+        } else {
+            submittingMenu = true;
         }
     });
 
     hydrateSavedMenu();
     syncStructure();
     applySourceSearch();
+
+    function draftSnapshot() {
+        return JSON.stringify({
+            groups: groupSnapshot(),
+            unassigned: [...sourceZone.querySelectorAll('[data-menu-item]')].map(itemSnapshot),
+            type: document.getElementById('menuType')?.value,
+            search: document.getElementById('enableSearch')?.checked,
+            favorites: document.getElementById('showFavorites')?.checked,
+        });
+    }
+    const initialDraft = draftSnapshot();
+    window.addEventListener('beforeunload', (event) => {
+        if (submittingMenu || draftSnapshot() === initialDraft) return;
+        event.preventDefault();
+        event.returnValue = '';
+    });
 })();
 </script>
 

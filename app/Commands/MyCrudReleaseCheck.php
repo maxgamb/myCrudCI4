@@ -105,15 +105,18 @@ final class MyCrudReleaseCheck extends BaseCommand
         CLI::newLine();
 
         $failures = 0;
+        $skipped = 0;
         foreach ($results as $result) {
             $passed = $result['status'] === 'PASS';
-            if (!$passed) {
+            if ($result['status'] === 'SKIP') {
+                ++$skipped;
+            } elseif (!$passed) {
                 ++$failures;
             }
             CLI::write(
                 sprintf(
                     '%s %-10s | %-29s | %s',
-                    $passed ? '✓' : '✗',
+                    $passed ? '✓' : ($result['status'] === 'SKIP' ? '↷' : '✗'),
                     $result['scope'],
                     $result['gate'],
                     $result['status']
@@ -126,12 +129,12 @@ final class MyCrudReleaseCheck extends BaseCommand
         }
 
         CLI::newLine();
-        if ($failures === 0) {
+        if ($failures === 0 && $skipped === 0) {
             CLI::write('READY FOR RC1', 'green');
             return EXIT_SUCCESS;
         }
 
-        CLI::error('NOT READY FOR RC1 — failed gates: ' . $failures);
+        CLI::error('NOT READY FOR RC1 — failed gates: ' . $failures . '; skipped gates: ' . $skipped);
         return EXIT_ERROR;
     }
 
@@ -145,15 +148,17 @@ final class MyCrudReleaseCheck extends BaseCommand
 
         try {
             [$exitCode, $output] = $this->runProcess($command);
-            $passed = $exitCode === 0;
+            $skipped = $exitCode === 0 && $gate === 'Dashboard'
+                && str_contains($output, 'SKIP Dashboard: no persistent Dashboard configuration.');
+            $passed = $exitCode === 0 && !$skipped;
             $results[] = [
                 'scope' => $scope,
                 'gate' => $gate,
-                'status' => $passed ? 'PASS' : 'FAIL',
+                'status' => $skipped ? 'SKIP' : ($passed ? 'PASS' : 'FAIL'),
                 'detail' => $passed ? '' : $this->failureSummary($output),
             ];
 
-            CLI::write($passed ? '  ✓ PASS' : '  ✗ FAIL', $passed ? 'green' : 'red');
+            CLI::write($skipped ? '  ↷ SKIP' : ($passed ? '  ✓ PASS' : '  ✗ FAIL'), $skipped ? 'yellow' : ($passed ? 'green' : 'red'));
             if (!$passed && $output !== '') {
                 CLI::write($this->indent($output), 'light_gray');
             }

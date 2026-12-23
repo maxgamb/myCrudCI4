@@ -122,8 +122,8 @@ PHP : '';
         };
 
         $webListRoutes = $webRoute('get', '/', "{$controller}::index", 'list')
-            . $webRoute('get', 'export-csv', "{$controller}::exportCsv", 'list')
-            . $webRoute('get', 'export-word', "{$controller}::exportWord", 'list');
+            . (!empty($config['features']['csvExport']) ? $webRoute('get', 'export-csv', "{$controller}::exportCsv", 'list') : '')
+            . (!empty($config['features']['wordExport']) ? $webRoute('get', 'export-word', "{$controller}::exportWord", 'list') : '');
         $webRecordRoute = $recordDetail ? $webRoute('get', 'view/(:segment)', "{$controller}::view/\$1", 'read') : '';
         $webCreateRoutes = $createAllowed
             ? $webRoute('get', 'create', "{$controller}::create", 'create')

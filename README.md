@@ -1,7 +1,7 @@
 # myCrudCI4
 
-> **Version:** `2.9.6`
-> **Stable tag:** `v2.9.6`
+> **Version:** `2.9.7`
+> **Stable tag:** `v2.9.7`
 > GitHub Releases publication is separate from the Git tag; `mycrud:update` reads published releases.
 
 myCrudCI4 is a **database-driven application scaffolding system for CodeIgniter 4**.
@@ -280,7 +280,7 @@ The release regression matrix protects this distinction.
 ## 1. Clone the stable release
 
 ```bash
-git clone --branch v2.9.6 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.7 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 cd myCrudCI4
 ```
 
@@ -684,7 +684,22 @@ Resources should expose only operations supported by their actual schema and con
 
 ---
 
-# What is new in 2.9.6
+# What is new in 2.9.7
+
+Version 2.9.7 makes Excel-compatible CSV and Word-compatible HTML exports optional
+and disabled by default in Quick generation and Builder. Generated buttons,
+routes and public export methods follow the selected options.
+
+Menu Builder can propose a draft from Domain Analyzer classifications, including
+confirmed roles. Existing assignments are preserved; ambiguous resources remain
+unassigned for review. The proposal is saved only through the existing explicit
+Save/Generate workflow.
+
+See [release notes](RELEASE_2.9.7.md) and
+[validation status](docs/development/RELEASE_2.9.7_VALIDATION.md).
+Shield remains an optional integration; it is not a mandatory Composer dependency.
+
+## Previous release: 2.9.6
 
 Version 2.9.6 adds managed generator installation to `mycrud:update`:
 
@@ -812,14 +827,14 @@ Application-facing labels and validation messages remain localizable through Cod
 Stable release:
 
 ```text
-myCrudCI4 2.9.6
-tag: v2.9.6
+myCrudCI4 2.9.7
+tag: v2.9.7
 ```
 
 Clone the stable tag:
 
 ```bash
-git clone --branch v2.9.6 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
+git clone --branch v2.9.7 --depth 1 https://github.com/maxgamb/myCrudCI4.git myCrudCI4
 ```
 
 Stable releases are intended to remain frozen. New development should start from a new development version rather than rewriting an already published release tag.

@@ -21,6 +21,12 @@ final class ControllerGenerator
 
     public function generate(array $config, bool $force = false): array
     {
+        $exportMethods = '';
+        foreach (['csvExport' => ['Csv', 'csv'], 'wordExport' => ['Word', 'word']] as $feature => [$suffix, $format]) {
+            if (!empty($config['features'][$feature])) {
+                $exportMethods .= "    public function export{$suffix}()\n    {\n        return \$this->export('{$format}');\n    }\n\n";
+            }
+        }
         $table = (string) $config['table'];
         $primaryKey = (string) $config['primaryKey'];
         $primaryKeys = array_values((array) ($config['primaryKeys'] ?? [$primaryKey]));
@@ -454,17 +460,7 @@ final class {$controller} extends BaseController
         return view('{$table}/index', \$data);
     }
 
-    /** Streams the current filtered result set as CSV. */
-    public function exportCsv()
-    {
-        return \$this->export('csv');
-    }
-
-    /** Streams the current filtered result set as a Word-compatible document. */
-    public function exportWord()
-    {
-        return \$this->export('word');
-    }
+{$exportMethods}
 
     /** Unifies CSV and Word through the shared runtime library. */
     private function export(string \$format)
@@ -1354,17 +1350,7 @@ final class {$controller} extends BaseController
         return view('{$table}/index', \$data);
     }
 
-{$relationOptionsMethod}    /** Streams the current filtered result set as CSV. */
-    public function exportCsv()
-    {
-        return \$this->export('csv');
-    }
-
-    /** Streams the current filtered result set as a Word-compatible document. */
-    public function exportWord()
-    {
-        return \$this->export('word');
-    }
+{$relationOptionsMethod}{$exportMethods}
 
 {$uploadDisplayMethod}{$viewMethod}{$createMethods}{$writeMethods}{$softMethods}    /**
      * Unifies CSV and Word: only the writer selected by the runtime library changes.

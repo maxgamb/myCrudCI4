@@ -22,4 +22,23 @@ final class ReleaseCheckCommandTest extends TestCase
         self::assertStringContainsString('CliDocumentationCoverageTest.php', $code);
         self::assertStringContainsString('READY FOR RC1', $code);
     }
+    public function testDashboardSkipIsNotReportedAsPass(): void
+    {
+        $command = (new \ReflectionClass(\App\Commands\MyCrudReleaseCheck::class))->newInstanceWithoutConstructor();
+        $method = new \ReflectionMethod($command, 'runGate');
+        foreach ([
+            ["echo 'SKIP Dashboard: no persistent Dashboard configuration.';", 'SKIP'],
+            ["echo 'PASS 8 | WARN 0 | FAIL 0 | SKIP 0';", 'PASS'],
+            ["echo 'SKIP Dashboard: no persistent Dashboard configuration.'; exit(1);", 'FAIL'],
+        ] as [$script, $expected]) {
+            $results = [];
+            ob_start();
+            try {
+                $method->invokeArgs($command, [&$results, 'project', 'Dashboard', [PHP_BINARY, '-r', $script]]);
+            } finally {
+                ob_end_clean();
+            }
+            self::assertSame($expected, $results[0]['status']);
+        }
+    }
 }

@@ -3,6 +3,7 @@ namespace App\Controllers\MyCrud;
 
 use App\Controllers\BaseController;
 use App\Libraries\MyCrud\Core\MenuBuilderService;
+use App\Libraries\MyCrud\Core\DomainMenuSuggester;
 use App\Libraries\MyCrud\Analysis\DomainAnalyzer;
 use App\Libraries\MyCrud\Config\MenuConfigRepository;
 use App\Libraries\MyCrud\Core\Naming;
@@ -80,6 +81,24 @@ class ToolsController extends BaseController
             'savedMenu' => $savedMenu,
             'menuConfigPath' => $repository->path(),
         ]);
+    }
+
+    /** Returns an on-demand draft; never saves or generates menu files. */
+    public function suggestMenu()
+    {
+        try {
+            $data = (new MenuBuilderService())->builderData();
+            $proposal = (new DomainMenuSuggester())->suggest(
+                (new DomainAnalyzer())->analyze(),
+                $data['items']
+            );
+            return $this->response->setJSON($proposal);
+        } catch (\Throwable $exception) {
+            log_message('error', '[myCrudCI4 menu suggestion] {message}', ['message' => $exception->getMessage()]);
+            return $this->response->setStatusCode(500)->setJSON([
+                'error' => 'Unable to analyze the domain. Check the database connection and Domain Analyzer.',
+            ]);
+        }
     }
 
     /** Saves Menu Builder configuration without generating runtime files. */
